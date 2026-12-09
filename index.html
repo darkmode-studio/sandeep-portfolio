@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandeep — DarkMode Studio &amp; Shutter Strokes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            obsidian: '#0D0F12',
+            surface: '#151920',
+            surfaceSoft: '#1C222B',
+            ceramic: '#F5F4F0',
+            ceramicCard: '#FFFFFF',
+            copper: '#D98A4E',
+            copperDeep: '#B86B32',
+            studioBlue: '#73A2FA'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .glass-nav { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .card-lift { transition: transform 200ms ease, border-color 200ms ease; }
+    .card-lift:hover { transform: translateY(-2px); }
+    .modal-backdrop { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  </style>
+</head>
+<body class="bg-ceramic text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-copper/30">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-white/10 bg-ceramic/85 dark:bg-obsidian/85 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#overview" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-copper to-copperDeep flex items-center justify-center text-white font-bold text-sm shadow-sm">S</span>
+        <span class="font-bold tracking-tight text-sm sm:text-base">Sandeep</span>
+        <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300 font-medium">Kerala, India</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#overview" class="hover:text-copper transition-colors">Overview</a>
+        <a href="#apps" class="hover:text-copper transition-colors">Apps</a>
+        <a href="#photography" class="hover:text-copper transition-colors">Photography</a>
+        <a href="#workflow" class="hover:text-copper transition-colors">Workflow</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-surface hover:border-copper/60 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-copper"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          <span id="themeLabel" class="hidden sm:inline">Light</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-surface">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/80 dark:border-white/10 px-4 py-3 bg-ceramic dark:bg-obsidian">
+      <div class="flex flex-wrap gap-3 text-sm font-medium">
+        <a href="#overview" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Overview</a>
+        <a href="#apps" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Apps</a>
+        <a href="#photography" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Photography</a>
+        <a href="#workflow" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Workflow</a>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <section id="overview" class="pt-6 sm:pt-10 pb-12">
+      <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl min-h-[320px] sm:min-h-[380px] flex items-end" style="background: radial-gradient(circle at 75% 25%, rgba(217,138,78,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(115,162,250,0.22), transparent 50%), linear-gradient(135deg, #12151C 0%, #1F1814 55%, #0D0F12 100%);">
+        <svg class="absolute inset-0 w-full h-full opacity-45 pointer-events-none" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5B47A" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#B86B32" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="920" cy="175" r="110" fill="url(#sunGlow)"/>
+          <path d="M0 320 Q280 260 560 305 T1200 280 L1200 480 L0 480 Z" fill="#0D0F12" opacity="0.65"/>
+          <path d="M0 375 Q360 345 720 370 T1200 355 L1200 480 L0 480 Z" fill="#090B0E" opacity="0.9"/>
+        </svg>
+        <div class="relative z-10 p-6 sm:p-10 w-full">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-studioBlue/20 text-studioBlue border border-studioBlue/30"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> DarkMode Studio</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-copper/20 text-copper border border-copper/35"><i data-lucide="camera" class="w-3.5 h-3.5"></i> Shutter Strokes · @canvasandcapture__</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white max-w-3xl leading-tight">Offline-First Android Apps &amp; Quiet Kerala Frames.</h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed">Independent Android builder and visual storyteller from Kerala, India — crafting tactile Kotlin &amp; Jetpack Compose studio tools on GitHub alongside nature, street, and Malayalam lettering photography.</p>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a href="#apps" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-copper hover:bg-copperDeep text-white text-sm font-semibold shadow-sm transition-colors"><i data-lucide="layers" class="w-4 h-4"></i> Explore Apps</a>
+            <a href="#photography" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 text-sm font-semibold transition-colors"><i data-lucide="aperture" class="w-4 h-4"></i> View Photography</a>
+            <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian/70 hover:bg-obsidian text-slate-200 border border-white/15 text-sm font-medium transition-colors"><i data-lucide="copy" class="w-4 h-4"></i> Copy Bio</button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>GitHub Repositories</span><i data-lucide="git-branch" class="w-4 h-4 text-studioBlue"></i></div>
+          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">25</p>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">darkmode-studio · Kotlin, Dart, JS</p>
+        </div>
+        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>Instagram Works</span><i data-lucide="image" class="w-4 h-4 text-copper"></i></div>
+          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">61</p>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">@canvasandcapture__ · Daily 4 PM</p>
+        </div>
+        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>Breakout Reel Likes</span><i data-lucide="flame" class="w-4 h-4 text-copper"></i></div>
+          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">152.5K</p>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">585 comments · Nov 30, 2026</p>
+        </div>
+        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>Community</span><i data-lucide="users" class="w-4 h-4 text-studioBlue"></i></div>
+          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">383</p>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Followers · Shutter Strokes</p>
+        </div>
+      </div>
+    </section>
+    <section id="apps" class="py-10 border-t border-slate-200/80 dark:border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-studioBlue">Application Building · darkmode-studio</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">Android Studio &amp; Utility Apps</h2>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">Offline-first photography, Malayalam typography, AI upscaling, and media utilities built primarily in Kotlin, Jetpack Compose, Flutter, and WebView — compiled via automated GitHub Actions CI.</p>
+        </div>
+        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-white/15 bg-ceramicCard dark:bg-surface hover:border-studioBlue transition-colors self-start md:self-auto"><i data-lucide="github" class="w-4 h-4"></i> github.com/darkmode-studio <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-studioBlue text-obsidian transition-colors">All (12)</button>
+          <button type="button" data-cat="photo-ai" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors">Photography &amp; AI</button>
+          <button type="button" data-cat="typo-design" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors">Typography &amp; Design</button>
+          <button type="button" data-cat="utilities" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors">Utilities &amp; Media</button>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="appSearchInput" type="text" placeholder="Search apps or stack..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-ceramicCard dark:bg-surface border border-slate-300/90 dark:border-white/15 focus:outline-none focus:border-studioBlue" />
+        </div>
+      </div>
+      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <p id="appsEmptyState" class="hidden text-center py-10 text-sm text-slate-500 dark:text-slate-400">No apps match your current filter.</p>
+    </section>
+    <section id="photography" class="py-10 border-t border-slate-200/80 dark:border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-copper">Photography · Shutter Strokes</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">@canvasandcapture__</h2>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">Photography &amp; vector art — nature, streets, and clean lines across Kerala and coastal South India. New photo daily at 4 PM.</p>
+        </div>
+        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-copper/40 bg-copper/10 text-copper hover:bg-copper hover:text-white transition-colors self-start md:self-auto"><i data-lucide="instagram" class="w-4 h-4"></i> Follow @canvasandcapture__ <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 class="text-base font-bold mr-2">Recent Instagram Works</h3>
+          <button type="button" data-ig-filter="all" class="ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-copper text-white transition-colors">All (12)</button>
+          <button type="button" data-ig-filter="REELS" class="ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors">Reels (10)</button>
+          <button type="button" data-ig-filter="FEED" class="ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors">Carousels (2)</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-500 dark:text-slate-400 font-medium">Sort:</span>
+          <button type="button" data-ig-sort="latest" class="ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-white dark:text-obsidian transition-colors">Latest</button>
+          <button type="button" data-ig-sort="likes" class="ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors">Most Liked</button>
+        </div>
+      </div>
+      <div id="igPostsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+    <section id="workflow" class="py-10 border-t border-slate-200/80 dark:border-white/10">
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Behind the Scenes</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">How I Build &amp; Shoot</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl p-6 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-studioBlue/15 text-studioBlue flex items-center justify-center"><i data-lucide="cpu" class="w-5 h-5"></i></span>
+            <div>
+              <h3 class="font-bold text-base">Mobile-First Android Pipeline</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">From Redmi Note 12 5G to signed APKs</p>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-studioBlue shrink-0 mt-0.5"></i><span><strong>Stack:</strong> Kotlin, Jetpack Compose, Material 3, Flutter, Media3, NCNN/Vulkan, ONNX, and on-device llama.cpp.</span></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-studioBlue shrink-0 mt-0.5"></i><span><strong>Cloud CI Compilation:</strong> Heavy Gradle builds offloaded to GitHub Actions with persistent release keystore signing for arm64-v8a APKs.</span></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-studioBlue shrink-0 mt-0.5"></i><span><strong>Automation:</strong> Powered by Composio &amp; Vercel MCP workflows to manage repositories, releases, and design assets directly from mobile.</span></li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-6 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-copper/15 text-copper flex items-center justify-center"><i data-lucide="pen-tool" class="w-5 h-5"></i></span>
+            <div>
+              <h3 class="font-bold text-base">Visual Craft &amp; Typography</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Shutter Strokes aesthetic &amp; tools</p>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-copper shrink-0 mt-0.5"></i><span><strong>Subjects:</strong> Kerala sunsets, monochrome streets, mist-covered hills, and South Indian landmarks including Murudeshwar, Udupi, Kodachadri, and Mahe.</span></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-copper shrink-0 mt-0.5"></i><span><strong>Malayalam Lettering:</strong> Custom transparent PNG headline overlays in Fluid Heritage brush &amp; bold interlocking Malayalam styles with copper/bronze tones.</span></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-copper shrink-0 mt-0.5"></i><span><strong>Editing Suite:</strong> Instagram Edits for Reels, Adobe Photoshop, Illustrator, InDesign, Canva, plus custom apps (TypoStudio, FrameDial, Sharp Studio).</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200/80 dark:border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>Built for Sandeep · DarkMode Studio &amp; Shutter Strokes · Kerala, India</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-studioBlue transition-colors font-medium">GitHub</a>
+        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-copper transition-colors font-medium">Instagram</a>
+      </div>
+    </div>
+  </footer>
+  <div id="appModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle">
+    <div class="w-full max-w-lg rounded-2xl bg-ceramicCard dark:bg-surface border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-white/10 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="modalAppTitle" class="text-xl font-bold"></h3>
+            <span id="modalAppVisibility" class="text-[11px] px-2 py-0.5 rounded-full font-semibold"></span>
+          </div>
+          <p id="modalAppMeta" class="mt-1 text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button id="closeAppModalBtn" type="button" aria-label="Close app details" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-200/80 dark:hover:bg-white/10 transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <p id="modalAppDesc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Highlights</h4>
+          <ul id="modalAppHighlights" class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+        <div id="modalAppTags" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+      <div class="px-5 sm:px-6 py-4 bg-slate-100/80 dark:bg-obsidian/60 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-end gap-2">
+        <button id="modalCloseFooterBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors">Close</button>
+        <a id="modalAppLink" href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-studioBlue text-obsidian hover:opacity-90 transition-opacity"><i data-lucide="github" class="w-3.5 h-3.5"></i> Open on GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold shadow-lg flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-copper"></i><span id="toastText">Copied to clipboard</span></div>
+  <script>
+    const APPS = [
+      { id: 'framedial', name: 'FrameDial', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-05', isPrivate: false, url: 'https://github.com/darkmode-studio/FrameDial', description: 'Offline Kotlin & Jetpack Compose video frame grabber with auto blur-free detection and haptic rotary dial.', highlights: ['Dual SECONDS + FRAMES haptic rotary dials with Media3 FrameExtractor', 'Stillness Pause detection (±1s pinpoint) & Pin-to-Queue batch export', 'Preserves source MP4 EXIF DATE_TAKEN and 1-tap Upscale handoff to Sharp Studio'], tags: ['Kotlin', 'Jetpack Compose', 'Media3', 'EXIF'] },
+      { id: 'kitbox', name: 'KitBox', category: 'utilities', language: 'Kotlin', pushedAt: '2026-12-08', isPrivate: false, url: 'https://github.com/darkmode-studio/KitBox', description: 'Offline-first Android utility suite (PDF, Image, Data/Dev, Everyday Utilities + Anime.js Studio) built with Kotlin & Jetpack Compose.', highlights: ['Native PDF Studio (merge, split, compress, images-to-PDF) & Image Lab', 'Offline Anime.js Studio for kinetic text, SVG path draw, and animated CSV charts', 'Built-in OpenAI-compatible AI Command Router (Groq, OpenRouter, Gemini presets)'], tags: ['Kotlin', 'Compose', 'Anime.js', 'AI Router'] },
+      { id: 'upscalestudio', name: 'UpscaleStudio (Sharp Studio)', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-05', isPrivate: true, url: 'https://github.com/darkmode-studio/UpscaleStudio', description: 'Offline Android image upscaler powered by Real-ESRGAN and ncnn Vulkan with an on-device AI controller.', highlights: ['Dynamic 1x-4x native engine with Vulkan PipelineCache & Smart Output Cap (2K/4K/Full)', 'Neo-Tactile Ceramic Light / Neo-Dark Glass UI with machined rotary dial', 'Integrated llama.cpp GGUF controller to tune enhancement sliders via JSON'], tags: ['Kotlin', 'NCNN Vulkan', 'Real-ESRGAN', 'llama.cpp'] },
+      { id: 'typostudio', name: 'TypoStudio', category: 'typo-design', language: 'Kotlin', pushedAt: '2026-12-09', isPrivate: true, url: 'https://github.com/darkmode-studio/TypoStudio', description: 'Native offline-first Android typography and subject cutout studio with Malayalam support.', highlights: ['Tactile Soft-3D Ceramic UI with custom chips, tick sliders, and segmented controls', 'SubjectLifter tap-to-select & guided-filter cutout brushes plus Bezier pen vector layer', 'Curved text, Malayalam/English presets, and batch .ttf/.otf font import'], tags: ['Kotlin', 'Compose', 'Malayalam', 'Cutout'] },
+      { id: 'sandlens', name: 'SandLens', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-09', isPrivate: false, url: 'https://github.com/darkmode-studio/SandLens', description: 'Next-gen media discovery & 1-tap share app with Warm Sand tactile UI and Vercel edge proxy.', highlights: ['Warm Sand tactile Material 3 interface built for rapid visual browsing', 'Vercel edge proxy backend for fast, reliable media discovery', '1-tap share sheet integration for seamless mobile workflows'], tags: ['Kotlin', 'Warm Sand UI', 'Vercel Edge'] },
+      { id: 'mediadrop', name: 'MediaDrop', category: 'utilities', language: 'Dart', pushedAt: '2026-12-08', isPrivate: false, url: 'https://github.com/darkmode-studio/MediaDrop', description: 'Flutter on-device social media downloader powered by yt-dlp (youtubedl-android) with Fluent/Material 3 UI and local SQLite history.', highlights: ['Kotlin MethodChannel/EventChannel bridge to yt-dlp + FFmpeg on-device', 'MediaStore export to Downloads/MediaDrop with local SQLite history', 'Share Sheet intent support, clipboard auto-paste, and in-app yt-dlp updater'], tags: ['Flutter', 'Dart', 'yt-dlp', 'SQLite'] },
+      { id: 'pixhunt', name: 'PixHunt', category: 'photo-ai', language: 'HTML / Kotlin', pushedAt: '2026-12-09', isPrivate: true, url: 'https://github.com/darkmode-studio/PixHunt', description: 'Multi-provider Android image search & extraction studio with Cyber-Obsidian UI and provider health diagnostics.', highlights: ['Multi-strategy search across Google, DuckDuckGo, Yandex, Qwant, and Imgur', 'ProviderHealth diagnostics and configurable SearchPolicy', 'Automated GitHub Actions CI Debug/Release APK builds'], tags: ['Kotlin', 'Image Search', 'CI/CD'] },
+      { id: 'albumdrop', name: 'AlbumDrop', category: 'utilities', language: 'Kotlin', pushedAt: '2026-12-08', isPrivate: true, url: 'https://github.com/darkmode-studio/AlbumDrop', description: 'Standalone Android gallery downloader with controlled deep extraction and offline-first downloads.', highlights: ['Controlled deep album extraction for batch media saving', 'Offline-first local download queue and gallery organization', 'Native Kotlin Android build'], tags: ['Kotlin', 'Gallery', 'Offline-First'] },
+      { id: 'typeframestudio', name: 'TypeFrameStudio', category: 'typo-design', language: 'JavaScript', pushedAt: '2026-11-30', isPrivate: true, url: 'https://github.com/darkmode-studio/TypeFrameStudio', description: 'TypeFrame Studio: Malayalam/English photo typography + lettering studio for Android.', highlights: ['Offline-first WebView + HarfBuzz Malayalam & English lettering engine', 'Quiet Professional Studio theme with 5-mode workspace & dedicated Layers panel', 'Blank Canvas mode, gesture controls, and transparent PNG overlay export'], tags: ['JavaScript', 'HarfBuzz', 'Malayalam', 'Layers'] },
+      { id: 'subjectlift', name: 'SubjectLift', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-11-25', isPrivate: true, url: 'https://github.com/darkmode-studio/SubjectLift', description: 'Offline subject & text cutout studio for Android combining ML Kit, MODNet ONNX, and U2-NetP.', highlights: ['Auto, Portrait, Object, and Text cutout modes with CIE Lab ColorKey', 'Hair Brush / Fine Hair alpha matting with edge-aware refinement', 'Non-destructive MaskHistory, ProjectStore, and sequential batch processing'], tags: ['Kotlin', 'ONNX', 'ML Kit', 'Alpha Matting'] },
+      { id: 'scrollgrid', name: 'ScrollGrid Studio', category: 'typo-design', language: 'Kotlin', pushedAt: '2026-11-25', isPrivate: false, url: 'https://github.com/darkmode-studio/scrollgrid-studio', description: 'Full-featured Android photo/video collage, seamless carousel, and typography studio with automated APK builds.', highlights: ['Seamless Instagram carousels, freestyle layouts, and vertical/horizontal stitching', 'Built-in drawing tools, layer management, and quick-crop controls', 'Malayalam & English typography overlays with all tools unlocked'], tags: ['Kotlin', 'Compose', 'Carousels', 'Collage'] },
+      { id: 'clipsmith', name: 'ClipSmith', category: 'utilities', language: 'Kotlin', pushedAt: '2026-11-11', isPrivate: true, url: 'https://github.com/darkmode-studio/ClipSmith', description: 'Offline Kotlin & Jetpack Compose video clip slicer tuned for Snapdragon 4 Gen 1 hardware encoding.', highlights: ['Slices up to 5 clips from local videos using clipboard timestamps', 'Exports directly to 9:16, 1:1, or 16:9 aspect ratios via Media3 Transformer', 'Sequential WorkManager chaining for thermal-safe mobile processing'], tags: ['Kotlin', 'Media3', 'WorkManager', 'Reels'] }
+    ];
+    const IG_POSTS = [
+      { id: '18143484157724941', date: '2026-12-07', type: 'REELS', likes: 8, comments: 0, caption: 'Darkness outside, quiet lights within. A little December glow is all the night really needs.', permalink: 'https://www.instagram.com/reel/DgqIDmkPdeG/', viral: false },
+      { id: '18133129246841319', date: '2026-12-05', type: 'REELS', likes: 12, comments: 0, caption: 'December nights hit a little softer under the tree lights.', permalink: 'https://www.instagram.com/reel/DgjlJpXxrr4/', viral: false },
+      { id: '18121863239020950', date: '2026-11-30', type: 'REELS', likes: 152546, comments: 585, caption: 'It is December again.', permalink: 'https://www.instagram.com/reel/DgYDVwwM5tY/', viral: true },
+      { id: '17966997783237311', date: '2026-11-26', type: 'REELS', likes: 55, comments: 0, caption: 'Before November fades, one last quiet sunrise over the fields.', permalink: 'https://www.instagram.com/reel/DgN1IwyyFmN/', viral: false },
+      { id: '18008325281793987', date: '2026-11-22', type: 'REELS', likes: 28, comments: 0, caption: 'Tired again, and still blooming anyway.', permalink: 'https://www.instagram.com/reel/DgCt10aS2oh/', viral: false },
+      { id: '18262295629308521', date: '2026-11-21', type: 'FEED', likes: 13, comments: 0, caption: 'Madhwa Sarovara reflections and layered frames from Udupi.', permalink: 'https://www.instagram.com/p/DgAfgY7EjmD/', viral: false },
+      { id: '18117070021841195', date: '2026-11-21', type: 'REELS', likes: 71, comments: 0, caption: 'Warm shadows on old walls. Subtle, still, and unhurried.', permalink: 'https://www.instagram.com/reel/DgABUWxM6e6/', viral: false },
+      { id: '18135985564743200', date: '2026-11-19', type: 'REELS', likes: 92, comments: 0, caption: 'One sunset at a time.', permalink: 'https://www.instagram.com/reel/Df7awVDyeju/', viral: false },
+      { id: '18109634869981298', date: '2026-11-17', type: 'REELS', likes: 29, comments: 0, caption: 'Making space for the new dawn.', permalink: 'https://www.instagram.com/reel/Df1aEI3xptr/', viral: false },
+      { id: '17912729823595657', date: '2026-11-16', type: 'FEED', likes: 18, comments: 0, caption: 'The towering presence of Lord Shiva at Murudeshwar. Seeking blessings beneath the vast coastal sky.', permalink: 'https://www.instagram.com/p/DfzkX6LlE4j/', viral: false },
+      { id: '18007271718007249', date: '2026-11-12', type: 'REELS', likes: 26, comments: 1, caption: 'Quiet light, warm shadows, and a melody that stays.', permalink: 'https://www.instagram.com/reel/DfpGYCyRbR_/', viral: false },
+      { id: '17995730781058106', date: '2026-11-05', type: 'REELS', likes: 21, comments: 0, caption: "At the end of the day, it's just you and your life. Enjoy it.", permalink: 'https://www.instagram.com/reel/DfXtx0sSBow/', viral: false }
+    ];
+    let state = { appCategory: 'all', appQuery: '', igFilter: 'all', igSort: 'latest' };
+    function formatNumber(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n); }
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+    function renderApps() {
+      const grid = document.getElementById('appsGrid');
+      const empty = document.getElementById('appsEmptyState');
+      const q = state.appQuery.trim().toLowerCase();
+      const filtered = APPS.filter(app => {
+        const matchCat = state.appCategory === 'all' || app.category === state.appCategory;
+        const matchQ = !q || app.name.toLowerCase().includes(q) || app.description.toLowerCase().includes(q) || app.language.toLowerCase().includes(q) || app.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(app => `
+        <button type="button" data-app-id="${app.id}" class="app-card text-left rounded-2xl p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10 hover:border-studioBlue/60 card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-base tracking-tight">${app.name}</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${app.isPrivate ? 'bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">${app.isPrivate ? 'Private' : 'Public'}</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${app.description}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10">
+            <div class="flex flex-wrap gap-1.5 mb-2.5">${app.tags.slice(0, 3).map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-surfaceSoft text-slate-600 dark:text-slate-300">${t}</span>`).join('')}</div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400"><span class="font-medium">${app.language}</span><span>Updated ${app.pushedAt}</span></div>
+          </div>
+        </button>`).join('');
+    }
+    function openAppModal(appId) {
+      const app = APPS.find(a => a.id === appId);
+      if (!app) return;
+      document.getElementById('modalAppTitle').textContent = app.name;
+      const vis = document.getElementById('modalAppVisibility');
+      vis.textContent = app.isPrivate ? 'Private Repo' : 'Public Repo';
+      vis.className = app.isPrivate ? 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300' : 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+      document.getElementById('modalAppMeta').textContent = `${app.language} · Last pushed ${app.pushedAt} · darkmode-studio`;
+      document.getElementById('modalAppDesc').textContent = app.description;
+      document.getElementById('modalAppHighlights').innerHTML = app.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-studioBlue font-bold">•</span><span>${h}</span></li>`).join('');
+      document.getElementById('modalAppTags').innerHTML = app.tags.map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 font-medium">${t}</span>`).join('');
+      document.getElementById('modalAppLink').href = app.url;
+      document.getElementById('appModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function renderIgPosts() {
+      const grid = document.getElementById('igPostsGrid');
+      let list = IG_POSTS.filter(p => state.igFilter === 'all' || p.type === state.igFilter);
+      list = [...list].sort((a, b) => state.igSort === 'likes' ? b.likes - a.likes : b.date.localeCompare(a.date));
+      grid.innerHTML = list.map(post => `
+        <a href="${post.permalink}" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-5 bg-ceramicCard dark:bg-surface border ${post.viral ? 'border-copper/60 ring-1 ring-copper/25' : 'border-slate-200/90 dark:border-white/10'} hover:border-copper transition-colors card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 font-semibold">${post.type === 'REELS' ? 'Reel' : 'Carousel'}</span>
+                ${post.viral ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-copper/20 text-copper">Viral Breakout</span>' : ''}
+              </div>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">${post.date}</span>
+            </div>
+            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">"${post.caption}"</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1 font-semibold ${post.viral ? 'text-copper' : ''}"><i data-lucide="heart" class="w-3.5 h-3.5"></i>${formatNumber(post.likes)}</span>
+              <span class="inline-flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>${post.comments}</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-copper font-semibold">View <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </a>`).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('dark', theme !== 'light');
+      document.getElementById('themeLabel').textContent = theme === 'light' ? 'Dark' : 'Light';
+      try { localStorage.setItem('sandeep_portfolio_theme', theme); } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      let saved = 'dark'; try { saved = localStorage.getItem('sandeep_portfolio_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const t = 'Sandeep (Kerala, India) — Offline-first Android App Builder (DarkMode Studio) & Visual Storyteller (Shutter Strokes @canvasandcapture__). GitHub: https://github.com/darkmode-studio | Instagram: https://www.instagram.com/canvasandcapture__/';
+        navigator.clipboard?.writeText(t).then(() => showToast('Portfolio bio copied!')).catch(() => showToast('Copied'));
+      });
+      document.querySelectorAll('.app-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.appCategory = btn.dataset.cat;
+        document.querySelectorAll('.app-filter-btn').forEach(b => b.className = b.dataset.cat === state.appCategory ? 'app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-studioBlue text-obsidian transition-colors' : 'app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors');
+        renderApps();
+      }));
+      document.getElementById('appSearchInput').addEventListener('input', e => { state.appQuery = e.target.value; renderApps(); });
+      document.getElementById('appsGrid').addEventListener('click', e => { const c = e.target.closest('.app-card'); if (c) openAppModal(c.dataset.appId); });
+      const closeModal = () => document.getElementById('appModal').classList.add('hidden');
+      document.getElementById('closeAppModalBtn').addEventListener('click', closeModal);
+      document.getElementById('modalCloseFooterBtn').addEventListener('click', closeModal);
+      document.getElementById('appModal').addEventListener('click', e => { if (e.target.id === 'appModal') closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+      document.querySelectorAll('.ig-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.igFilter = btn.dataset.igFilter;
+        document.querySelectorAll('.ig-filter-btn').forEach(b => b.className = b.dataset.igFilter === state.igFilter ? 'ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-copper text-white transition-colors' : 'ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors');
+        renderIgPosts();
+      }));
+      document.querySelectorAll('.ig-sort-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.igSort = btn.dataset.igSort;
+        document.querySelectorAll('.ig-sort-btn').forEach(b => b.className = b.dataset.igSort === state.igSort ? 'ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-white dark:text-obsidian transition-colors' : 'ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors');
+        renderIgPosts();
+      }));
+      renderApps(); renderIgPosts(); if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
