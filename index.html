@@ -1,248 +1,414 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sandeep — DarkMode Studio &amp; Shutter Strokes</title>
+  <title>SANDEEP. — DarkMode Studio &amp; Shutter Strokes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          fontFamily: {
+            display: ['Montserrat', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
           colors: {
-            obsidian: '#0D0F12',
-            surface: '#151920',
-            surfaceSoft: '#1C222B',
-            ceramic: '#F5F4F0',
-            ceramicCard: '#FFFFFF',
-            copper: '#D98A4E',
-            copperDeep: '#B86B32',
-            studioBlue: '#73A2FA'
+            ink: '#1A1A1A',
+            paper: '#FFFFFF',
+            accent: '#E85D2A',
+            muted: '#737373',
+            mutedDark: '#A3A3A3'
           }
         }
       }
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .glass-nav { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-    .card-lift { transition: transform 200ms ease, border-color 200ms ease; }
-    .card-lift:hover { transform: translateY(-2px); }
-    .modal-backdrop { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    body { font-family: 'Inter', system-ui, sans-serif; color: #1A1A1A; background: #FFFFFF; }
+    h1, h2, h3, .font-display { font-family: 'Montserrat', system-ui, sans-serif; }
+    .btn-outline-dark {
+      border: 1px solid #1A1A1A;
+      color: #1A1A1A;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-outline-dark:hover { background-color: #1A1A1A; color: #FFFFFF; }
+    .btn-outline-light {
+      border: 1px solid #FFFFFF;
+      color: #FFFFFF;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-outline-light:hover { background-color: #FFFFFF; color: #1A1A1A; }
+    .editorial-card { transition: border-color 180ms ease, transform 180ms ease; }
+    .editorial-card:hover { transform: translateY(-2px); }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .svg-float { animation: floatSlow 7s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-ceramic text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-copper/30">
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-white/10 bg-ceramic/85 dark:bg-obsidian/85 glass-nav">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#overview" class="flex items-center gap-2.5 shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-copper to-copperDeep flex items-center justify-center text-white font-bold text-sm shadow-sm">S</span>
-        <span class="font-bold tracking-tight text-sm sm:text-base">Sandeep</span>
-        <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300 font-medium">Kerala, India</span>
+<body class="antialiased selection:bg-accent/20 selection:text-ink">
+
+  <!-- Minimal Editorial Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-100">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#top" class="font-display font-extrabold text-sm tracking-[0.18em] uppercase text-ink">
+        SANDEEP<span class="text-accent">.</span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#overview" class="hover:text-copper transition-colors">Overview</a>
-        <a href="#apps" class="hover:text-copper transition-colors">Apps</a>
-        <a href="#photography" class="hover:text-copper transition-colors">Photography</a>
-        <a href="#workflow" class="hover:text-copper transition-colors">Workflow</a>
+
+      <nav class="hidden md:flex items-center gap-8 text-[10px] font-display font-semibold tracking-[0.22em] uppercase text-neutral-500">
+        <a href="#top" class="hover:text-ink transition-colors">Home</a>
+        <a href="#photo-ai" class="hover:text-ink transition-colors">Photo &amp; AI</a>
+        <a href="#typo-design" class="hover:text-ink transition-colors">Typography</a>
+        <a href="#shutter-strokes" class="hover:text-ink transition-colors">Photography</a>
+        <a href="#apps-archive" class="hover:text-ink transition-colors">All Apps</a>
+        <a href="#workflow" class="hover:text-ink transition-colors">Workflow</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button id="themeToggleBtn" type="button" aria-label="Toggle color theme" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-surface hover:border-copper/60 transition-colors">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-copper"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
-          <span id="themeLabel" class="hidden sm:inline">Light</span>
-        </button>
-        <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300/80 dark:border-white/15 bg-white/80 dark:bg-surface">
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
-      </div>
+
+      <button id="menuBtn" type="button" aria-label="Toggle menu" class="p-2 text-ink hover:text-accent transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/80 dark:border-white/10 px-4 py-3 bg-ceramic dark:bg-obsidian">
-      <div class="flex flex-wrap gap-3 text-sm font-medium">
-        <a href="#overview" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Overview</a>
-        <a href="#apps" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Apps</a>
-        <a href="#photography" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Photography</a>
-        <a href="#workflow" class="mobile-nav-link px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-surface">Workflow</a>
+
+    <!-- Drawer Menu -->
+    <div id="mobileDrawer" class="hidden border-t border-neutral-100 bg-white px-6 py-5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-[11px] font-display font-semibold tracking-[0.2em] uppercase">
+        <div class="flex flex-wrap gap-6">
+          <a href="#top" class="drawer-link hover:text-accent">Home</a>
+          <a href="#photo-ai" class="drawer-link hover:text-accent">Photo &amp; AI</a>
+          <a href="#typo-design" class="drawer-link hover:text-accent">Typography</a>
+          <a href="#shutter-strokes" class="drawer-link hover:text-accent">Photography</a>
+          <a href="#apps-archive" class="drawer-link hover:text-accent">All 12 Apps</a>
+          <a href="#ig-archive" class="drawer-link hover:text-accent">IG Archive</a>
+          <a href="#workflow" class="drawer-link hover:text-accent">Workflow</a>
+        </div>
+        <div class="flex items-center gap-5 text-neutral-500">
+          <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-ink">GitHub</a>
+          <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Instagram</a>
+        </div>
       </div>
     </div>
   </header>
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
-    <section id="overview" class="pt-6 sm:pt-10 pb-12">
-      <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl min-h-[320px] sm:min-h-[380px] flex items-end" style="background: radial-gradient(circle at 75% 25%, rgba(217,138,78,0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(115,162,250,0.22), transparent 50%), linear-gradient(135deg, #12151C 0%, #1F1814 55%, #0D0F12 100%);">
-        <svg class="absolute inset-0 w-full h-full opacity-45 pointer-events-none" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F5B47A" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#B86B32" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <circle cx="920" cy="175" r="110" fill="url(#sunGlow)"/>
-          <path d="M0 320 Q280 260 560 305 T1200 280 L1200 480 L0 480 Z" fill="#0D0F12" opacity="0.65"/>
-          <path d="M0 375 Q360 345 720 370 T1200 355 L1200 480 L0 480 Z" fill="#090B0E" opacity="0.9"/>
+
+  <!-- BAND 1 (WHITE): OUT THERE / DARKMODE STUDIO -->
+  <section id="top" class="bg-white text-ink py-16 md:py-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
+      <div class="md:col-span-6 flex justify-center">
+        <!-- Line-art Studio / Lens + Tentacles-inspired Creative Mechanism SVG -->
+        <svg viewBox="0 0 420 340" class="w-full max-w-md svg-float" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Orange Accent Dots -->
+          <circle cx="88" cy="52" r="4" fill="#E85D2A" />
+          <circle cx="332" cy="76" r="5" fill="#E85D2A" />
+          <circle cx="52" cy="188" r="3.5" fill="#E85D2A" />
+          <circle cx="364" cy="212" r="6" fill="#E85D2A" />
+          <circle cx="142" cy="296" r="4" fill="#E85D2A" />
+          <circle cx="290" cy="285" r="3" fill="#E85D2A" />
+          <!-- Engraving-style Camera & Studio Dome -->
+          <path d="M145 120 C145 65, 275 65, 275 120 C275 155, 255 182, 240 205 L180 205 C165 182, 145 155, 145 120 Z" stroke="#1A1A1A" stroke-width="1.8" />
+          <path d="M162 115 C168 82, 252 82, 258 115" stroke="#1A1A1A" stroke-width="1.1" stroke-dasharray="4 3" />
+          <circle cx="210" cy="132" r="34" stroke="#1A1A1A" stroke-width="1.6" />
+          <circle cx="210" cy="132" r="22" stroke="#1A1A1A" stroke-width="1.2" />
+          <circle cx="210" cy="132" r="8" stroke="#1A1A1A" stroke-width="1.4" />
+          <!-- Aperture / Ink Hatching -->
+          <path d="M188 112 L202 126 M232 112 L218 126 M188 152 L202 138 M232 152 L218 138" stroke="#1A1A1A" stroke-width="1.1" />
+          <!-- Flowing Organic Cables / Brush Strokes -->
+          <path d="M182 205 C155 235, 95 220, 72 175 C58 148, 82 125, 102 142" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M192 205 C172 252, 128 282, 86 270 C62 263, 64 240, 84 244" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M210 205 C210 248, 192 288, 212 314" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M228 205 C248 252, 294 282, 336 266 C358 258, 352 235, 334 242" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M238 205 C265 235, 325 220, 348 175 C362 148, 338 125, 318 142" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Fine Stipple / Suction Dots along curves -->
+          <circle cx="115" cy="212" r="2.2" stroke="#1A1A1A" stroke-width="1.1" />
+          <circle cx="130" cy="218" r="2.2" stroke="#1A1A1A" stroke-width="1.1" />
+          <circle cx="146" cy="218" r="2.2" stroke="#1A1A1A" stroke-width="1.1" />
+          <circle cx="274" cy="218" r="2.2" stroke="#1A1A1A" stroke-width="1.1" />
+          <circle cx="290" cy="218" r="2.2" stroke="#1A1A1A" stroke-width="1.1" />
+          <circle cx="305" cy="212" r="2.2" stroke="#1A1A1A" stroke-width="1.1" />
         </svg>
-        <div class="relative z-10 p-6 sm:p-10 w-full">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-studioBlue/20 text-studioBlue border border-studioBlue/30"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> DarkMode Studio</span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-copper/20 text-copper border border-copper/35"><i data-lucide="camera" class="w-3.5 h-3.5"></i> Shutter Strokes · @canvasandcapture__</span>
-          </div>
-          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white max-w-3xl leading-tight">Offline-First Android Apps &amp; Quiet Kerala Frames.</h1>
-          <p class="mt-3 text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed">Independent Android builder and visual storyteller from Kerala, India — crafting tactile Kotlin &amp; Jetpack Compose studio tools on GitHub alongside nature, street, and Malayalam lettering photography.</p>
-          <div class="mt-5 flex flex-wrap items-center gap-3">
-            <a href="#apps" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-copper hover:bg-copperDeep text-white text-sm font-semibold shadow-sm transition-colors"><i data-lucide="layers" class="w-4 h-4"></i> Explore Apps</a>
-            <a href="#photography" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 text-sm font-semibold transition-colors"><i data-lucide="aperture" class="w-4 h-4"></i> View Photography</a>
-            <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian/70 hover:bg-obsidian text-slate-200 border border-white/15 text-sm font-medium transition-colors"><i data-lucide="copy" class="w-4 h-4"></i> Copy Bio</button>
-          </div>
-        </div>
       </div>
-      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>GitHub Repositories</span><i data-lucide="git-branch" class="w-4 h-4 text-studioBlue"></i></div>
-          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">25</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">darkmode-studio · Kotlin, Dart, JS</p>
+      <div class="md:col-span-6 md:pl-8">
+        <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-[0.2em] uppercase text-ink">
+          DARKMODE STUDIO
+        </h1>
+        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-neutral-500 max-w-md">
+          Offline-first Android engineering and coastal Kerala visual storytelling by Sandeep. Building 12 Kotlin, Compose, and AI tools alongside daily frames at @canvasandcapture__.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#apps-archive" class="btn-outline-dark px-7 py-3 font-display text-[10px] font-semibold tracking-[0.22em] uppercase">
+            Explore 12 Apps
+          </a>
+          <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="font-display text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-500 hover:text-accent transition-colors">
+            GitHub &rarr;
+          </a>
         </div>
-        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>Instagram Works</span><i data-lucide="image" class="w-4 h-4 text-copper"></i></div>
-          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">61</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">@canvasandcapture__ · Daily 4 PM</p>
-        </div>
-        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>Breakout Reel Likes</span><i data-lucide="flame" class="w-4 h-4 text-copper"></i></div>
-          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">152.5K</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">585 comments · Nov 30, 2026</p>
-        </div>
-        <div class="rounded-2xl p-4 sm:p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>Community</span><i data-lucide="users" class="w-4 h-4 text-studioBlue"></i></div>
-          <p class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">383</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Followers · Shutter Strokes</p>
-        </div>
-      </div>
-    </section>
-    <section id="apps" class="py-10 border-t border-slate-200/80 dark:border-white/10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-studioBlue">Application Building · darkmode-studio</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">Android Studio &amp; Utility Apps</h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">Offline-first photography, Malayalam typography, AI upscaling, and media utilities built primarily in Kotlin, Jetpack Compose, Flutter, and WebView — compiled via automated GitHub Actions CI.</p>
-        </div>
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-white/15 bg-ceramicCard dark:bg-surface hover:border-studioBlue transition-colors self-start md:self-auto"><i data-lucide="github" class="w-4 h-4"></i> github.com/darkmode-studio <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-      </div>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-cat="all" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-studioBlue text-obsidian transition-colors">All (12)</button>
-          <button type="button" data-cat="photo-ai" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors">Photography &amp; AI</button>
-          <button type="button" data-cat="typo-design" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors">Typography &amp; Design</button>
-          <button type="button" data-cat="utilities" class="app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors">Utilities &amp; Media</button>
-        </div>
-        <div class="relative w-full sm:w-64">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="appSearchInput" type="text" placeholder="Search apps or stack..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-ceramicCard dark:bg-surface border border-slate-300/90 dark:border-white/15 focus:outline-none focus:border-studioBlue" />
-        </div>
-      </div>
-      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <p id="appsEmptyState" class="hidden text-center py-10 text-sm text-slate-500 dark:text-slate-400">No apps match your current filter.</p>
-    </section>
-    <section id="photography" class="py-10 border-t border-slate-200/80 dark:border-white/10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-copper">Photography · Shutter Strokes</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">@canvasandcapture__</h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">Photography &amp; vector art — nature, streets, and clean lines across Kerala and coastal South India. New photo daily at 4 PM.</p>
-        </div>
-        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-copper/40 bg-copper/10 text-copper hover:bg-copper hover:text-white transition-colors self-start md:self-auto"><i data-lucide="instagram" class="w-4 h-4"></i> Follow @canvasandcapture__ <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-      </div>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-2 flex-wrap">
-          <h3 class="text-base font-bold mr-2">Recent Instagram Works</h3>
-          <button type="button" data-ig-filter="all" class="ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-copper text-white transition-colors">All (12)</button>
-          <button type="button" data-ig-filter="REELS" class="ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors">Reels (10)</button>
-          <button type="button" data-ig-filter="FEED" class="ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors">Carousels (2)</button>
-        </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="text-slate-500 dark:text-slate-400 font-medium">Sort:</span>
-          <button type="button" data-ig-sort="latest" class="ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-white dark:text-obsidian transition-colors">Latest</button>
-          <button type="button" data-ig-sort="likes" class="ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors">Most Liked</button>
-        </div>
-      </div>
-      <div id="igPostsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-    <section id="workflow" class="py-10 border-t border-slate-200/80 dark:border-white/10">
-      <div class="mb-6">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Behind the Scenes</span>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">How I Build &amp; Shoot</h2>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="rounded-2xl p-6 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="w-10 h-10 rounded-xl bg-studioBlue/15 text-studioBlue flex items-center justify-center"><i data-lucide="cpu" class="w-5 h-5"></i></span>
-            <div>
-              <h3 class="font-bold text-base">Mobile-First Android Pipeline</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">From Redmi Note 12 5G to signed APKs</p>
-            </div>
-          </div>
-          <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-studioBlue shrink-0 mt-0.5"></i><span><strong>Stack:</strong> Kotlin, Jetpack Compose, Material 3, Flutter, Media3, NCNN/Vulkan, ONNX, and on-device llama.cpp.</span></li>
-            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-studioBlue shrink-0 mt-0.5"></i><span><strong>Cloud CI Compilation:</strong> Heavy Gradle builds offloaded to GitHub Actions with persistent release keystore signing for arm64-v8a APKs.</span></li>
-            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-studioBlue shrink-0 mt-0.5"></i><span><strong>Automation:</strong> Powered by Composio &amp; Vercel MCP workflows to manage repositories, releases, and design assets directly from mobile.</span></li>
-          </ul>
-        </div>
-        <div class="rounded-2xl p-6 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="w-10 h-10 rounded-xl bg-copper/15 text-copper flex items-center justify-center"><i data-lucide="pen-tool" class="w-5 h-5"></i></span>
-            <div>
-              <h3 class="font-bold text-base">Visual Craft &amp; Typography</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Shutter Strokes aesthetic &amp; tools</p>
-            </div>
-          </div>
-          <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-copper shrink-0 mt-0.5"></i><span><strong>Subjects:</strong> Kerala sunsets, monochrome streets, mist-covered hills, and South Indian landmarks including Murudeshwar, Udupi, Kodachadri, and Mahe.</span></li>
-            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-copper shrink-0 mt-0.5"></i><span><strong>Malayalam Lettering:</strong> Custom transparent PNG headline overlays in Fluid Heritage brush &amp; bold interlocking Malayalam styles with copper/bronze tones.</span></li>
-            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-copper shrink-0 mt-0.5"></i><span><strong>Editing Suite:</strong> Instagram Edits for Reels, Adobe Photoshop, Illustrator, InDesign, Canva, plus custom apps (TypoStudio, FrameDial, Sharp Studio).</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="border-t border-slate-200/80 dark:border-white/10 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-      <p>Built for Sandeep · DarkMode Studio &amp; Shutter Strokes · Kerala, India</p>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-studioBlue transition-colors font-medium">GitHub</a>
-        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-copper transition-colors font-medium">Instagram</a>
       </div>
     </div>
-  </footer>
-  <div id="appModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle">
-    <div class="w-full max-w-lg rounded-2xl bg-ceramicCard dark:bg-surface border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden">
-      <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-white/10 flex items-start justify-between gap-4">
+  </section>
+
+  <!-- BAND 2 (CHARCOAL BLACK): IMMERSION / PHOTO & AI -->
+  <section id="photo-ai" class="bg-ink text-white py-16 md:py-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
+      <div class="md:col-span-6 order-2 md:order-1 md:pr-8">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-[0.2em] uppercase text-white">
+          IMMERSION
+        </h2>
+        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-neutral-400 max-w-md">
+          Photo &amp; on-device AI engines: FrameDial haptic video extractor, UpscaleStudio (Sharp Studio) with NCNN Vulkan &amp; llama.cpp, SubjectLift alpha matting, SandLens, and PixHunt.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button type="button" onclick="jumpToCategory('photo-ai')" class="btn-outline-light px-7 py-3 font-display text-[10px] font-semibold tracking-[0.22em] uppercase">
+            View Photo &amp; AI
+          </button>
+        </div>
+      </div>
+      <div class="md:col-span-6 order-1 md:order-2 flex justify-center">
+        <!-- White-ink Line-art Rotary Dial / Neural Lens Engraving -->
+        <svg viewBox="0 0 360 360" class="w-full max-w-sm svg-float" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Orange Accent Dots -->
+          <circle cx="96" cy="58" r="4.5" fill="#E85D2A" />
+          <circle cx="136" cy="40" r="3" fill="#E85D2A" />
+          <circle cx="240" cy="48" r="4" fill="#E85D2A" />
+          <circle cx="272" cy="94" r="3" fill="#E85D2A" />
+          <circle cx="284" cy="176" r="4.5" fill="#E85D2A" />
+          <circle cx="268" cy="242" r="3" fill="#E85D2A" />
+          <circle cx="152" cy="126" r="4" fill="#E85D2A" />
+          <!-- Intricate Vertical Optical / Dial Form -->
+          <path d="M168 62 C205 62, 232 95, 224 148 C216 196, 198 228, 196 298 L164 298 C162 232, 134 198, 138 148 C142 108, 120 112, 108 118 C122 92, 140 62, 168 62 Z" stroke="#FFFFFF" stroke-width="1.5" />
+          <!-- Ribbed Technical Lines -->
+          <path d="M144 134 L222 134 M142 152 L222 152 M145 170 L218 170 M152 188 L212 188 M160 206 L206 206 M165 224 L201 224 M167 242 L198 242 M166 260 L197 260 M165 278 L196 278" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="3 2" />
+          <line x1="180" y1="64" x2="180" y2="298" stroke="#FFFFFF" stroke-width="0.8" opacity="0.6" />
+          <circle cx="152" cy="126" r="9" stroke="#FFFFFF" stroke-width="1.3" />
+          <!-- Spine / Fin Hatching -->
+          <path d="M222 110 L244 102 M226 128 L250 124 M226 146 L252 146 M222 164 L246 168 M216 182 L238 188" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3 (WHITE): TO INFINITY / TYPOGRAPHY & DESIGN -->
+  <section id="typo-design" class="bg-white text-ink py-16 md:py-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
+      <div class="md:col-span-6 flex justify-center">
+        <!-- Engraving-style Whale / Organic Malayalam Letterform & Canvas Layers SVG -->
+        <svg viewBox="0 0 420 260" class="w-full max-w-md svg-float" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Orange Accent Dots -->
+          <circle cx="305" cy="36" r="5" fill="#E85D2A" />
+          <circle cx="282" cy="68" r="3.5" fill="#E85D2A" />
+          <circle cx="318" cy="108" r="4" fill="#E85D2A" />
+          <circle cx="268" cy="144" r="4.5" fill="#E85D2A" />
+          <!-- Sculpted Pen-Tool / Whale-like Editorial Silhouette -->
+          <path d="M36 96 C62 128, 128 134, 210 128 C275 123, 342 132, 344 176 C346 218, 286 226, 206 226 C112 226, 56 196, 46 146 C42 126, 36 112, 22 98 C30 92, 42 94, 52 104" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Fin & Contour Hatching -->
+          <path d="M138 202 C118 228, 102 240, 122 246 C144 250, 166 226, 174 206" stroke="#1A1A1A" stroke-width="1.5" fill="#FFFFFF" />
+          <path d="M236 188 L338 192" stroke="#1A1A1A" stroke-width="1.2" />
+          <circle cx="204" cy="182" r="5" stroke="#1A1A1A" stroke-width="1.3" />
+          <!-- Orange Stipple Marks inside form (echoing whale texture) -->
+          <line x1="110" y1="152" x2="118" y2="150" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="145" y1="162" x2="154" y2="160" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="184" y1="148" x2="193" y2="147" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="230" y1="154" x2="239" y2="153" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="274" y1="158" x2="283" y2="159" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="132" y1="180" x2="141" y2="179" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="256" y1="176" x2="265" y2="176" stroke="#E85D2A" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="md:col-span-6 md:pl-8">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-[0.2em] uppercase text-ink">
+          TO INFINITY
+        </h2>
+        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-neutral-500 max-w-md">
+          Malayalam &amp; English lettering studios: TypoStudio soft-3D ceramic editor, TypeFrameStudio HarfBuzz canvas, and ScrollGrid Studio seamless carousels.
+        </p>
+        <div class="mt-8">
+          <button type="button" onclick="jumpToCategory('typo-design')" class="btn-outline-dark px-7 py-3 font-display text-[10px] font-semibold tracking-[0.22em] uppercase">
+            View Typography
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4 (CHARCOAL BLACK): STREAMLINE / SHUTTER STROKES -->
+  <section id="shutter-strokes" class="bg-ink text-white py-16 md:py-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
+      <div class="md:col-span-6 order-2 md:order-1 md:pr-8">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-[0.2em] uppercase text-white">
+          STREAMLINE
+        </h2>
+        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-neutral-400 max-w-md">
+          @canvasandcapture__ — Nature, streets, and vector art across Kerala &amp; coastal South India. Featuring 12 recent Reels and carousels, including a 152.5K-liked December frame.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#ig-archive" class="btn-outline-light px-7 py-3 font-display text-[10px] font-semibold tracking-[0.22em] uppercase">
+            Open Gallery
+          </a>
+          <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="font-display text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-400 hover:text-accent transition-colors">
+            Instagram &rarr;
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-6 order-1 md:order-2 flex justify-center">
+        <!-- White-ink Line-art Flowing Jellyfish / Light Trails Engraving -->
+        <svg viewBox="0 0 380 300" class="w-full max-w-sm svg-float" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Orange Accent Dots -->
+          <circle cx="88" cy="48" r="3" fill="#E85D2A" />
+          <circle cx="142" cy="74" r="3.5" fill="#E85D2A" />
+          <circle cx="176" cy="112" r="4" fill="#E85D2A" />
+          <circle cx="148" cy="168" r="3" fill="#E85D2A" />
+          <!-- Flowing Dome & Ribbons -->
+          <path d="M188 186 C168 152, 186 108, 224 102 C258 96, 286 122, 294 156 C262 178, 218 192, 188 186 Z" stroke="#FFFFFF" stroke-width="1.6" />
+          <path d="M202 184 C205 148, 226 116, 250 112" stroke="#FFFFFF" stroke-width="1" />
+          <path d="M222 184 C228 152, 248 124, 272 122" stroke="#FFFFFF" stroke-width="1" />
+          <!-- Trailing Tentacle / Light Lines -->
+          <path d="M276 164 C308 178, 336 168, 368 150" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M262 174 C302 198, 332 194, 372 182" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M244 182 C282 222, 326 228, 374 218" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M222 186 C258 242, 306 258, 368 256" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M202 186 C228 246, 272 276, 334 286" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M286 144 C318 142, 344 128, 370 112" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 5 (WHITE): INTERACTIVE APPS ARCHIVE -->
+  <section id="apps-archive" class="bg-white text-ink py-16 md:py-24 border-t border-neutral-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h3 id="modalAppTitle" class="text-xl font-bold"></h3>
-            <span id="modalAppVisibility" class="text-[11px] px-2 py-0.5 rounded-full font-semibold"></span>
+          <div class="flex items-center gap-2 text-[10px] font-display font-semibold tracking-[0.22em] uppercase text-neutral-400">
+            <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+            <span>Catalog &middot; 12 Repositories</span>
           </div>
-          <p id="modalAppMeta" class="mt-1 text-xs text-slate-500 dark:text-slate-400"></p>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-[0.18em] uppercase">
+            ANDROID BUILDS
+          </h2>
         </div>
-        <button id="closeAppModalBtn" type="button" aria-label="Close app details" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-200/80 dark:hover:bg-white/10 transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input id="appSearchInput" type="search" placeholder="SEARCH APPS OR STACK..." class="px-4 py-2.5 text-xs tracking-wider border border-neutral-300 focus:border-ink focus:outline-none bg-white placeholder:text-neutral-400 min-w-[220px]" />
+        </div>
       </div>
-      <div class="p-5 sm:p-6 space-y-4">
-        <p id="modalAppDesc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-cat="all" class="app-cat-btn px-5 py-2 font-display text-[10px] font-semibold tracking-[0.2em] uppercase border border-ink bg-ink text-white transition-colors">All (12)</button>
+        <button type="button" data-cat="photo-ai" class="app-cat-btn px-5 py-2 font-display text-[10px] font-semibold tracking-[0.2em] uppercase border border-neutral-300 text-neutral-600 hover:border-ink hover:text-ink transition-colors">Photo &amp; AI (5)</button>
+        <button type="button" data-cat="typo-design" class="app-cat-btn px-5 py-2 font-display text-[10px] font-semibold tracking-[0.2em] uppercase border border-neutral-300 text-neutral-600 hover:border-ink hover:text-ink transition-colors">Typography (3)</button>
+        <button type="button" data-cat="utilities" class="app-cat-btn px-5 py-2 font-display text-[10px] font-semibold tracking-[0.2em] uppercase border border-neutral-300 text-neutral-600 hover:border-ink hover:text-ink transition-colors">Utilities (4)</button>
+      </div>
+
+      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="appsEmpty" class="hidden py-12 text-center text-xs tracking-widest uppercase text-neutral-400 border border-dashed border-neutral-200">
+        No matching applications found.
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 6 (CHARCOAL BLACK): INSTAGRAM ARCHIVE -->
+  <section id="ig-archive" class="bg-ink text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Highlights</h4>
-          <ul id="modalAppHighlights" class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+          <div class="flex items-center gap-2 text-[10px] font-display font-semibold tracking-[0.22em] uppercase text-neutral-400">
+            <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+            <span>Visual Feed &middot; Kerala</span>
+          </div>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-[0.18em] uppercase">
+            @CANVASANDCAPTURE__
+          </h2>
         </div>
-        <div id="modalAppTags" class="flex flex-wrap gap-1.5 pt-1"></div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex gap-2">
+            <button type="button" data-ig-filter="all" class="ig-filter-btn px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase border border-white bg-white text-ink transition-colors">All (12)</button>
+            <button type="button" data-ig-filter="REELS" class="ig-filter-btn px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase border border-neutral-700 text-neutral-300 hover:border-white transition-colors">Reels (10)</button>
+            <button type="button" data-ig-filter="FEED" class="ig-filter-btn px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase border border-neutral-700 text-neutral-300 hover:border-white transition-colors">Carousels (2)</button>
+          </div>
+          <div class="flex gap-2 border-l border-neutral-700 pl-3">
+            <button type="button" data-ig-sort="latest" class="ig-sort-btn px-3 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase text-accent">Latest</button>
+            <button type="button" data-ig-sort="likes" class="ig-sort-btn px-3 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase text-neutral-400 hover:text-white">Most Liked</button>
+          </div>
+        </div>
       </div>
-      <div class="px-5 sm:px-6 py-4 bg-slate-100/80 dark:bg-obsidian/60 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-end gap-2">
-        <button id="modalCloseFooterBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors">Close</button>
-        <a id="modalAppLink" href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-studioBlue text-obsidian hover:opacity-90 transition-opacity"><i data-lucide="github" class="w-3.5 h-3.5"></i> Open on GitHub</a>
+
+      <div id="igGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- BAND 7 (WHITE): WORKFLOW & FOOTER -->
+  <section id="workflow" class="bg-white text-ink py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <div class="flex items-center gap-2 text-[10px] font-display font-semibold tracking-[0.22em] uppercase text-neutral-400">
+          <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+          <span>Behind the Scenes</span>
+        </div>
+        <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl tracking-[0.18em] uppercase">
+          HOW I BUILD &amp; SHOOT
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="border border-neutral-200 p-8">
+          <p class="font-display text-[10px] font-semibold tracking-[0.22em] uppercase text-accent mb-3">01 / Engineering</p>
+          <h3 class="font-display font-bold text-base tracking-[0.12em] uppercase mb-3">Mobile-First Android &amp; CI/CD</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-neutral-500">
+            Designed and tested for Redmi Note 12 5G (Snapdragon 4 Gen 1), offloading heavy Gradle &amp; NDK builds to GitHub Actions for automated arm64-v8a release APKs.
+          </p>
+        </div>
+        <div class="border border-neutral-200 p-8">
+          <p class="font-display text-[10px] font-semibold tracking-[0.22em] uppercase text-accent mb-3">02 / Photography</p>
+          <h3 class="font-display font-bold text-base tracking-[0.12em] uppercase mb-3">Kerala Visuals &amp; Vector Art</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-neutral-500">
+            Shooting quiet coastal mornings, street shadows, and Malayalam lettering overlays across Kerala — published daily at 4 PM on @canvasandcapture__.
+          </p>
+        </div>
+      </div>
+
+      <footer class="mt-20 pt-8 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-display tracking-[0.2em] uppercase text-neutral-400">
+        <span>SANDEEP<span class="text-accent">.</span> &copy; 2026 &mdash; KERALA, INDIA</span>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+          <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Instagram</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- App Detail Modal -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-white text-ink max-w-lg w-full border border-neutral-200 p-7 sm:p-9 relative">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 text-neutral-400 hover:text-ink text-lg leading-none">&times;</button>
+      <div class="flex items-center gap-2 text-[10px] font-display font-semibold tracking-[0.2em] uppercase text-neutral-400">
+        <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+        <span id="modalMeta"></span>
+      </div>
+      <h3 id="modalTitle" class="mt-2 font-display font-bold text-xl tracking-[0.14em] uppercase"></h3>
+      <p id="modalDesc" class="mt-3 text-xs sm:text-sm leading-relaxed text-neutral-600"></p>
+      <ul id="modalHighlights" class="mt-5 space-y-2 text-xs text-neutral-700 border-t border-neutral-100 pt-4"></ul>
+      <div id="modalTags" class="mt-5 flex flex-wrap gap-2"></div>
+      <div class="mt-7 flex items-center gap-4">
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-dark px-6 py-2.5 font-display text-[10px] font-semibold tracking-[0.2em] uppercase">
+          Open Repository
+        </a>
       </div>
     </div>
   </div>
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold shadow-lg flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-copper"></i><span id="toastText">Copied to clipboard</span></div>
+
+  <!-- Signature Bottom-Right Orange Scroll-to-Top Square -->
+  <a href="#top" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-7 h-7 bg-accent text-white flex items-center justify-center text-xs font-bold shadow-sm hover:opacity-90 transition-opacity">
+    &uarr;
+  </a>
+
   <script>
     const APPS = [
       { id: 'framedial', name: 'FrameDial', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-05', isPrivate: false, url: 'https://github.com/darkmode-studio/FrameDial', description: 'Offline Kotlin & Jetpack Compose video frame grabber with auto blur-free detection and haptic rotary dial.', highlights: ['Dual SECONDS + FRAMES haptic rotary dials with Media3 FrameExtractor', 'Stillness Pause detection (±1s pinpoint) & Pin-to-Queue batch export', 'Preserves source MP4 EXIF DATE_TAKEN and 1-tap Upscale handoff to Sharp Studio'], tags: ['Kotlin', 'Jetpack Compose', 'Media3', 'EXIF'] },
@@ -258,6 +424,7 @@
       { id: 'scrollgrid', name: 'ScrollGrid Studio', category: 'typo-design', language: 'Kotlin', pushedAt: '2026-11-25', isPrivate: false, url: 'https://github.com/darkmode-studio/scrollgrid-studio', description: 'Full-featured Android photo/video collage, seamless carousel, and typography studio with automated APK builds.', highlights: ['Seamless Instagram carousels, freestyle layouts, and vertical/horizontal stitching', 'Built-in drawing tools, layer management, and quick-crop controls', 'Malayalam & English typography overlays with all tools unlocked'], tags: ['Kotlin', 'Compose', 'Carousels', 'Collage'] },
       { id: 'clipsmith', name: 'ClipSmith', category: 'utilities', language: 'Kotlin', pushedAt: '2026-11-11', isPrivate: true, url: 'https://github.com/darkmode-studio/ClipSmith', description: 'Offline Kotlin & Jetpack Compose video clip slicer tuned for Snapdragon 4 Gen 1 hardware encoding.', highlights: ['Slices up to 5 clips from local videos using clipboard timestamps', 'Exports directly to 9:16, 1:1, or 16:9 aspect ratios via Media3 Transformer', 'Sequential WorkManager chaining for thermal-safe mobile processing'], tags: ['Kotlin', 'Media3', 'WorkManager', 'Reels'] }
     ];
+
     const IG_POSTS = [
       { id: '18143484157724941', date: '2026-12-07', type: 'REELS', likes: 8, comments: 0, caption: 'Darkness outside, quiet lights within. A little December glow is all the night really needs.', permalink: 'https://www.instagram.com/reel/DgqIDmkPdeG/', viral: false },
       { id: '18133129246841319', date: '2026-12-05', type: 'REELS', likes: 12, comments: 0, caption: 'December nights hit a little softer under the tree lights.', permalink: 'https://www.instagram.com/reel/DgjlJpXxrr4/', viral: false },
@@ -272,121 +439,147 @@
       { id: '18007271718007249', date: '2026-11-12', type: 'REELS', likes: 26, comments: 1, caption: 'Quiet light, warm shadows, and a melody that stays.', permalink: 'https://www.instagram.com/reel/DfpGYCyRbR_/', viral: false },
       { id: '17995730781058106', date: '2026-11-05', type: 'REELS', likes: 21, comments: 0, caption: "At the end of the day, it's just you and your life. Enjoy it.", permalink: 'https://www.instagram.com/reel/DfXtx0sSBow/', viral: false }
     ];
+
     let state = { appCategory: 'all', appQuery: '', igFilter: 'all', igSort: 'latest' };
-    function formatNumber(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n); }
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastText').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+
+    function fmtNum(n) {
+      return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n);
     }
+
     function renderApps() {
       const grid = document.getElementById('appsGrid');
-      const empty = document.getElementById('appsEmptyState');
+      const empty = document.getElementById('appsEmpty');
       const q = state.appQuery.trim().toLowerCase();
-      const filtered = APPS.filter(app => {
-        const matchCat = state.appCategory === 'all' || app.category === state.appCategory;
-        const matchQ = !q || app.name.toLowerCase().includes(q) || app.description.toLowerCase().includes(q) || app.language.toLowerCase().includes(q) || app.tags.some(t => t.toLowerCase().includes(q));
+      const list = APPS.filter(a => {
+        const matchCat = state.appCategory === 'all' || a.category === state.appCategory;
+        const matchQ = !q || a.name.toLowerCase().includes(q) || a.description.toLowerCase().includes(q) || a.language.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q));
         return matchCat && matchQ;
       });
-      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(app => `
-        <button type="button" data-app-id="${app.id}" class="app-card text-left rounded-2xl p-5 bg-ceramicCard dark:bg-surface border border-slate-200/90 dark:border-white/10 hover:border-studioBlue/60 card-lift flex flex-col justify-between">
+      grid.innerHTML = list.map(app => `
+        <button type="button" data-app-id="${app.id}" class="app-card editorial-card text-left border border-neutral-200 hover:border-ink p-6 flex flex-col justify-between bg-white">
           <div>
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-bold text-base tracking-tight">${app.name}</h3>
-              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${app.isPrivate ? 'bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">${app.isPrivate ? 'Private' : 'Public'}</span>
+            <div class="flex items-center justify-between gap-2 text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-neutral-400">
+              <span>${app.language}</span>
+              <span class="flex items-center gap-1.5">
+                ${!app.isPrivate ? '<span class="w-1.5 h-1.5 rounded-full bg-accent"></span>' : ''}
+                ${app.isPrivate ? 'Private' : 'Public'}
+              </span>
             </div>
-            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${app.description}</p>
+            <h3 class="mt-3 font-display font-bold text-sm tracking-[0.14em] uppercase text-ink">${app.name}</h3>
+            <p class="mt-2.5 text-xs leading-relaxed text-neutral-500">${app.description}</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10">
-            <div class="flex flex-wrap gap-1.5 mb-2.5">${app.tags.slice(0, 3).map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-surfaceSoft text-slate-600 dark:text-slate-300">${t}</span>`).join('')}</div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400"><span class="font-medium">${app.language}</span><span>Updated ${app.pushedAt}</span></div>
+          <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-neutral-400">
+            <span>${app.pushedAt}</span>
+            <span class="text-ink">Inspect &rarr;</span>
           </div>
-        </button>`).join('');
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.app-card').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.appId));
+      });
     }
-    function openAppModal(appId) {
-      const app = APPS.find(a => a.id === appId);
-      if (!app) return;
-      document.getElementById('modalAppTitle').textContent = app.name;
-      const vis = document.getElementById('modalAppVisibility');
-      vis.textContent = app.isPrivate ? 'Private Repo' : 'Public Repo';
-      vis.className = app.isPrivate ? 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300' : 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
-      document.getElementById('modalAppMeta').textContent = `${app.language} · Last pushed ${app.pushedAt} · darkmode-studio`;
-      document.getElementById('modalAppDesc').textContent = app.description;
-      document.getElementById('modalAppHighlights').innerHTML = app.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-studioBlue font-bold">•</span><span>${h}</span></li>`).join('');
-      document.getElementById('modalAppTags').innerHTML = app.tags.map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 font-medium">${t}</span>`).join('');
-      document.getElementById('modalAppLink').href = app.url;
-      document.getElementById('appModal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-    function renderIgPosts() {
-      const grid = document.getElementById('igPostsGrid');
+
+    function renderIg() {
+      const grid = document.getElementById('igGrid');
       let list = IG_POSTS.filter(p => state.igFilter === 'all' || p.type === state.igFilter);
       list = [...list].sort((a, b) => state.igSort === 'likes' ? b.likes - a.likes : b.date.localeCompare(a.date));
-      grid.innerHTML = list.map(post => `
-        <a href="${post.permalink}" target="_blank" rel="noopener noreferrer" class="rounded-2xl p-5 bg-ceramicCard dark:bg-surface border ${post.viral ? 'border-copper/60 ring-1 ring-copper/25' : 'border-slate-200/90 dark:border-white/10'} hover:border-copper transition-colors card-lift flex flex-col justify-between">
+      grid.innerHTML = list.map(p => `
+        <a href="${p.permalink}" target="_blank" rel="noopener noreferrer" class="editorial-card border ${p.viral ? 'border-accent/60' : 'border-neutral-800 hover:border-neutral-500'} p-6 flex flex-col justify-between bg-ink">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 font-semibold">${post.type === 'REELS' ? 'Reel' : 'Carousel'}</span>
-                ${post.viral ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-copper/20 text-copper">Viral Breakout</span>' : ''}
-              </div>
-              <span class="text-[11px] text-slate-500 dark:text-slate-400">${post.date}</span>
+            <div class="flex items-center justify-between text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-neutral-500">
+              <span>${p.type === 'REELS' ? 'Reel' : 'Carousel'} &middot; ${p.date}</span>
+              ${p.viral ? '<span class="text-accent flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Featured</span>' : ''}
             </div>
-            <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">"${post.caption}"</p>
+            <p class="mt-4 text-xs sm:text-sm leading-relaxed text-neutral-200">"${p.caption}"</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center gap-1 font-semibold ${post.viral ? 'text-copper' : ''}"><i data-lucide="heart" class="w-3.5 h-3.5"></i>${formatNumber(post.likes)}</span>
-              <span class="inline-flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>${post.comments}</span>
-            </div>
-            <span class="inline-flex items-center gap-1 text-copper font-semibold">View <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          <div class="mt-6 pt-4 border-t border-neutral-800 flex items-center justify-between text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-neutral-400">
+            <span>${fmtNum(p.likes)} Likes &middot; ${p.comments} Comments</span>
+            <span class="text-white">Open &rarr;</span>
           </div>
-        </a>`).join('');
-      if (window.lucide) lucide.createIcons();
+        </a>
+      `).join('');
     }
-    function applyTheme(theme) {
-      document.documentElement.classList.toggle('dark', theme !== 'light');
-      document.getElementById('themeLabel').textContent = theme === 'light' ? 'Dark' : 'Light';
-      try { localStorage.setItem('sandeep_portfolio_theme', theme); } catch (e) {}
+
+    function openModal(id) {
+      const app = APPS.find(a => a.id === id);
+      if (!app) return;
+      document.getElementById('modalMeta').textContent = `${app.language} · ${app.isPrivate ? 'Private Repo' : 'Public Repo'} · ${app.pushedAt}`;
+      document.getElementById('modalTitle').textContent = app.name;
+      document.getElementById('modalDesc').textContent = app.description;
+      document.getElementById('modalHighlights').innerHTML = app.highlights.map(h => `<li class="flex gap-2"><span class="text-accent">&bull;</span><span>${h}</span></li>`).join('');
+      document.getElementById('modalTags').innerHTML = app.tags.map(t => `<span class="px-2.5 py-1 border border-neutral-200 text-[10px] font-display tracking-wider uppercase text-neutral-500">${t}</span>`).join('');
+      document.getElementById('modalLink').href = app.url;
+      document.getElementById('appModal').classList.remove('hidden');
     }
-    document.addEventListener('DOMContentLoaded', () => {
-      let saved = 'dark'; try { saved = localStorage.getItem('sandeep_portfolio_theme') || 'dark'; } catch (e) {}
-      applyTheme(saved);
-      document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
-      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
-      document.getElementById('copySummaryBtn').addEventListener('click', () => {
-        const t = 'Sandeep (Kerala, India) — Offline-first Android App Builder (DarkMode Studio) & Visual Storyteller (Shutter Strokes @canvasandcapture__). GitHub: https://github.com/darkmode-studio | Instagram: https://www.instagram.com/canvasandcapture__/';
-        navigator.clipboard?.writeText(t).then(() => showToast('Portfolio bio copied!')).catch(() => showToast('Copied'));
+
+    function jumpToCategory(cat) {
+      state.appCategory = cat;
+      updateCatButtons();
+      renderApps();
+      document.getElementById('apps-archive').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateCatButtons() {
+      document.querySelectorAll('.app-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === state.appCategory;
+        btn.className = `app-cat-btn px-5 py-2 font-display text-[10px] font-semibold tracking-[0.2em] uppercase border transition-colors ${active ? 'border-ink bg-ink text-white' : 'border-neutral-300 text-neutral-600 hover:border-ink hover:text-ink'}`;
       });
-      document.querySelectorAll('.app-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+    }
+
+    document.querySelectorAll('.app-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
         state.appCategory = btn.dataset.cat;
-        document.querySelectorAll('.app-filter-btn').forEach(b => b.className = b.dataset.cat === state.appCategory ? 'app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-studioBlue text-obsidian transition-colors' : 'app-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/15 transition-colors');
+        updateCatButtons();
         renderApps();
-      }));
-      document.getElementById('appSearchInput').addEventListener('input', e => { state.appQuery = e.target.value; renderApps(); });
-      document.getElementById('appsGrid').addEventListener('click', e => { const c = e.target.closest('.app-card'); if (c) openAppModal(c.dataset.appId); });
-      const closeModal = () => document.getElementById('appModal').classList.add('hidden');
-      document.getElementById('closeAppModalBtn').addEventListener('click', closeModal);
-      document.getElementById('modalCloseFooterBtn').addEventListener('click', closeModal);
-      document.getElementById('appModal').addEventListener('click', e => { if (e.target.id === 'appModal') closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-      document.querySelectorAll('.ig-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.igFilter = btn.dataset.igFilter;
-        document.querySelectorAll('.ig-filter-btn').forEach(b => b.className = b.dataset.igFilter === state.igFilter ? 'ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-copper text-white transition-colors' : 'ig-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors');
-        renderIgPosts();
-      }));
-      document.querySelectorAll('.ig-sort-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.igSort = btn.dataset.igSort;
-        document.querySelectorAll('.ig-sort-btn').forEach(b => b.className = b.dataset.igSort === state.igSort ? 'ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-white dark:text-obsidian transition-colors' : 'ig-sort-btn px-3 py-1 rounded-lg font-semibold bg-slate-200/80 dark:bg-surfaceSoft text-slate-700 dark:text-slate-300 transition-colors');
-        renderIgPosts();
-      }));
-      renderApps(); renderIgPosts(); if (window.lucide) lucide.createIcons();
+      });
     });
+
+    document.getElementById('appSearchInput').addEventListener('input', e => {
+      state.appQuery = e.target.value;
+      renderApps();
+    });
+
+    document.querySelectorAll('.ig-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.igFilter = btn.dataset.igFilter;
+        document.querySelectorAll('.ig-filter-btn').forEach(b => {
+          const active = b.dataset.igFilter === state.igFilter;
+          b.className = `ig-filter-btn px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase border transition-colors ${active ? 'border-white bg-white text-ink' : 'border-neutral-700 text-neutral-300 hover:border-white'}`;
+        });
+        renderIg();
+      });
+    });
+
+    document.querySelectorAll('.ig-sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.igSort = btn.dataset.igSort;
+        document.querySelectorAll('.ig-sort-btn').forEach(b => {
+          const active = b.dataset.igSort === state.igSort;
+          b.className = `ig-sort-btn px-3 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase ${active ? 'text-accent' : 'text-neutral-400 hover:text-white'}`;
+        });
+        renderIg();
+      });
+    });
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.drawer-link').forEach(l => {
+      l.addEventListener('click', () => document.getElementById('mobileDrawer').classList.add('hidden'));
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('appModal').classList.add('hidden');
+    });
+    document.getElementById('appModal').addEventListener('click', e => {
+      if (e.target.id === 'appModal') document.getElementById('appModal').classList.add('hidden');
+    });
+
+    renderApps();
+    renderIg();
   </script>
 </body>
 </html>
