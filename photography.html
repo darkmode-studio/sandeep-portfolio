@@ -1,250 +1,220 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <title>Photography — @canvasandcapture__ | SANDEEP.</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography — @canvasandcapture__ | Sandeep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Montserrat', 'system-ui', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    h1, h2, h3, h4, .font-display { font-family: 'Montserrat', system-ui, sans-serif; }
-    .card-hover { transition: transform 200ms ease, box-shadow 200ms ease; }
-    .card-hover:hover { transform: translateY(-3px); }
-  </style>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="bg-white text-slate-900 antialiased">
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-5 h-18 py-4 flex items-center justify-between gap-4">
-      <a href="/" class="flex flex-col leading-none">
-        <span class="font-display font-extrabold text-base tracking-[0.18em] uppercase text-slate-900">SANDEEP<span class="text-amber-500">.</span></span>
-        <span class="text-[9px] tracking-[0.22em] uppercase text-slate-400 mt-0.5">Studio &amp; Shutter</span>
+<body>
+  <header class="sticky top-0 z-40 bg-[#F5F4F0]/90 backdrop-blur-md border-b border-[#E2E1DC]">
+    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
+      <a href="/" class="inline-flex items-center gap-2 font-display font-bold text-base text-[#111211]">
+        <span class="w-6 h-6 rounded-full bg-[#111211] text-[#C8F34A] inline-flex items-center justify-center text-xs">&#10022;</span>
+        <span>Sandeep</span>
       </a>
-      <nav class="hidden md:flex items-center gap-8 text-xs font-display font-medium tracking-[0.14em] uppercase">
-        <a href="/" class="text-slate-600 hover:text-slate-900 transition-colors">Home</a>
-        <a href="/apps" class="text-slate-600 hover:text-slate-900 transition-colors">Applications</a>
-        <a href="/photography" class="text-amber-600 font-semibold border-b-2 border-amber-500 pb-0.5">Photography</a>
-        <a href="/#connect" class="text-slate-600 hover:text-slate-900 transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium">
+        <a href="/" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Overview</a>
+        <a href="/apps" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Applications</a>
+        <a href="/photography" class="text-[#111211] font-semibold">Photography</a>
+        <a href="/#connect" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Connect</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-slate-900 text-white text-[11px] font-display font-semibold tracking-wider uppercase hover:bg-slate-800 transition-colors">GitHub</a>
-        <button id="menuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#111211] text-white text-xs font-semibold hover:bg-[#252724] transition-colors">
+          GitHub
+        </a>
+        <button id="menuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-10 h-10 rounded-full border border-[#D4D4CE] bg-white flex items-center justify-center text-[#111211]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileDrawer" class="hidden md:hidden border-t border-slate-100 bg-white px-5 py-4 space-y-3 text-xs font-display font-semibold tracking-[0.15em] uppercase">
-      <a href="/" class="block py-1 text-slate-700">Home</a>
-      <a href="/apps" class="block py-1 text-slate-700">Applications (12)</a>
-      <a href="/photography" class="block py-1 text-slate-700">Photography (@canvasandcapture__)</a>
-      <a href="/#connect" class="block py-1 text-slate-700">Contact</a>
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-[#E2E1DC] bg-[#F5F4F0] px-5 py-4 space-y-2.5 text-xs font-medium">
+      <a href="/" class="block py-1 text-[#111211]">Overview</a>
+      <a href="/apps" class="block py-1 text-[#111211]">Applications (12)</a>
+      <a href="/photography" class="block py-1 text-[#111211]">Photography (@canvasandcapture__)</a>
+      <a href="/#connect" class="block py-1 text-[#111211]">Connect</a>
     </div>
   </header>
 
-  <!-- Full-Bleed Atmospheric Hero (JUDE Photographer style) -->
-  <section class="relative bg-gradient-to-br from-slate-800 via-teal-900 to-slate-900 text-white overflow-hidden">
-    <!-- Drop images/photo-hero.jpg in repo to replace gradient backdrop -->
-    <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/photo-hero.jpg" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-55" />
-    <div class="relative z-10 max-w-6xl mx-auto px-5 py-20 sm:py-28 grid grid-cols-1 md:grid-cols-12 items-end gap-8">
-      <div class="md:col-span-8">
-        <p class="font-display text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-300">
-          Shutter Strokes &middot; @canvasandcapture__
-        </p>
-        <h1 class="mt-3 font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.08] uppercase">
-          CAPTURING<br />QUIET MOMENTS
+  <!-- Split Hero with Lime Glow Circle -->
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6">
+        <span class="eyebrow">Shutter Strokes &middot; @canvasandcapture__</span>
+        <h1 class="mt-3 font-display font-bold text-4xl sm:text-5xl leading-[1.06] text-[#111211]">
+          Capturing Quiet<br />Kerala Light
         </h1>
-        <p class="mt-4 text-sm text-slate-200 max-w-md leading-relaxed">
-          Nature, streets, and vector art across Kerala and coastal South India. I focus on warm shadows, unhurried mornings, and clean framing.
+        <p class="mt-4 text-sm sm:text-base text-[#6B6D68] max-w-md leading-relaxed">
+          Nature, streets, and vector art across Kerala and coastal South India. New visual frame posted daily at 4 PM.
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#categories" class="px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-[11px] tracking-[0.16em] uppercase transition-colors">
-            View Portfolio &rarr;
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#ig-archive" class="btn-pill-dark">
+            <span>Explore gallery</span>
+            <span class="arrow-circle">&rarr;</span>
           </a>
-          <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-white/70 hover:bg-white hover:text-slate-900 text-white font-display font-bold text-[11px] tracking-[0.16em] uppercase transition-colors">
-            Follow Instagram
+          <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline">
+            <span>Follow Instagram</span>
+            <span class="arrow-circle">&rarr;</span>
           </a>
         </div>
       </div>
-      <div class="md:col-span-4 md:text-right text-xs text-slate-200 space-y-1">
-        <div class="font-display tracking-[0.2em] uppercase text-[10px] text-slate-300">Based In</div>
-        <div class="font-display font-bold tracking-wider uppercase">Kerala, India</div>
-        <div class="pt-2 italic text-xl text-amber-300 font-serif">Sandeep</div>
+
+      <div class="lg:col-span-6 relative flex justify-center">
+        <div class="relative w-full max-w-md aspect-[4/4.2] rounded-[28px] overflow-hidden border border-[#E2E1DC] bg-[#EAE9E4]">
+          <div class="absolute -bottom-8 -right-8 w-52 h-52 rounded-full bg-[#C8F34A] opacity-90"></div>
+          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/photo-hero.jpg" alt="Kerala coastal seascape" class="relative z-10 w-full h-full object-cover" />
+          <div class="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-sm border border-[#E2E1DC] rounded-full px-4 py-2 flex items-center gap-2.5 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#C8F34A] border border-[#111211]"></span>
+            <span class="text-xs font-semibold text-[#111211]">Daily at 4 PM</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Explore My Work: 4 Vertical Category Cards (JUDE style) -->
-  <section id="categories" class="max-w-6xl mx-auto px-5 py-16">
-    <div class="flex items-center justify-between mb-8">
-      <h2 class="font-display font-extrabold text-lg sm:text-xl tracking-[0.12em] uppercase text-slate-900">
-        Explore My Work
-      </h2>
-      <a href="#ig-archive" class="text-[11px] font-display font-bold tracking-[0.16em] uppercase text-amber-600 hover:text-amber-700">
-        View All Posts &rarr;
-      </a>
+  <!-- 4 Category Cards (Rounded Artify Cards) -->
+  <section class="max-w-6xl mx-auto px-5 py-8">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <div class="eyebrow">Collections</div>
+        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Explore themes</h2>
+      </div>
+      <a href="#ig-archive" class="text-xs font-semibold text-[#111211] hover:underline">See all posts &rarr;</a>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="#ig-archive" class="group relative aspect-[3/4] bg-gradient-to-b from-stone-700 to-stone-950 overflow-hidden card-hover">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="Nature photography" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-4 left-4 right-4 text-white">
-          <div class="font-display font-bold text-xs tracking-[0.16em] uppercase">Nature</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Sunrises &amp; Fields &rarr;</div>
+      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
+        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="Nature" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
+          <div>
+            <div class="font-display font-bold text-sm">Nature</div>
+            <div class="text-[11px] text-neutral-300">Reflections</div>
+          </div>
+          <span class="circle-arrow-btn">&rarr;</span>
         </div>
       </a>
-      <a href="#ig-archive" class="group relative aspect-[3/4] bg-gradient-to-b from-slate-700 to-slate-950 overflow-hidden card-hover">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-streets.jpg" alt="Street photography" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-4 left-4 right-4 text-white">
-          <div class="font-display font-bold text-xs tracking-[0.16em] uppercase">Streets</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Warm Shadows &rarr;</div>
+      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
+        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-streets.jpg" alt="Streets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
+          <div>
+            <div class="font-display font-bold text-sm">Streets</div>
+            <div class="text-[11px] text-neutral-300">Stations &amp; Light</div>
+          </div>
+          <span class="circle-arrow-btn">&rarr;</span>
         </div>
       </a>
-      <a href="#ig-archive" class="group relative aspect-[3/4] bg-gradient-to-b from-amber-900 to-stone-950 overflow-hidden card-hover">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-coastal.jpg" alt="Coastal photography" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-4 left-4 right-4 text-white">
-          <div class="font-display font-bold text-xs tracking-[0.16em] uppercase">Coastal</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Udupi &amp; Murudeshwar &rarr;</div>
+      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
+        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-coastal.jpg" alt="Coastal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
+          <div>
+            <div class="font-display font-bold text-sm">Coastal</div>
+            <div class="text-[11px] text-neutral-300">Seascapes</div>
+          </div>
+          <span class="circle-arrow-btn">&rarr;</span>
         </div>
       </a>
-      <a href="#ig-archive" class="group relative aspect-[3/4] bg-gradient-to-b from-neutral-700 to-neutral-950 overflow-hidden card-hover">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="Vector &amp; Typography Art" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-4 left-4 right-4 text-white">
-          <div class="font-display font-bold text-xs tracking-[0.16em] uppercase">Vector &amp; Type</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Malayalam Overlays &rarr;</div>
+      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
+        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="Architecture &amp; Lines" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
+          <div>
+            <div class="font-display font-bold text-sm">Lines &amp; Type</div>
+            <div class="text-[11px] text-neutral-300">Vector Art</div>
+          </div>
+          <span class="circle-arrow-btn">&rarr;</span>
         </div>
       </a>
     </div>
   </section>
 
-  <!-- About Me Warm Cream Section (JUDE style) -->
-  <section class="bg-[#F6F4EF] py-16">
-    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-5 grid grid-cols-2 gap-4">
-        <div class="aspect-[4/5] bg-stone-300 overflow-hidden relative">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="Behind the lens" onerror="this.style.display='none'" class="w-full h-full object-cover" />
-          
-        </div>
-        <div class="aspect-[4/5] bg-stone-800 overflow-hidden mt-8 relative">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-2.jpg" alt="Kerala frame" onerror="this.style.display='none'" class="w-full h-full object-cover" />
-          
-        </div>
+  <!-- Dark Banner: About & Everyday Kerala -->
+  <section class="max-w-6xl mx-auto px-5 py-6">
+    <div class="dark-banner p-8 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-5 grid grid-cols-2 gap-3">
+        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="Everyday Kerala" class="rounded-2xl aspect-[4/4.5] object-cover w-full" />
+        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-2.jpg" alt="Ship on grey water" class="rounded-2xl aspect-[4/4.5] object-cover w-full mt-5" />
       </div>
-      <div class="md:col-span-7 md:pl-6">
-        <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-amber-600">About Me</span>
-        <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-slate-900">
-          HI, I'M SANDEEP
+      <div class="md:col-span-7 md:pl-4">
+        <span class="eyebrow text-[#C8F34A]">Behind the lens</span>
+        <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl">
+          Unhurried frames from <span class="text-[#C8F34A]">Kerala &amp; South India</span>
         </h2>
-        <p class="mt-4 text-sm text-slate-600 leading-relaxed max-w-xl">
-          Photography is how I slow down — noticing quiet morning light over Kerala fields, coastal skies, and old walls. I pair mobile photography with custom Malayalam typography and Reels posted daily at 4 PM.
+        <p class="mt-3 text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-lg">
+          I pair mobile photography with custom Malayalam lettering overlays and short Reels—documenting quiet sunrises, railway crossings, and evening skies.
         </p>
-        <div class="mt-8 grid grid-cols-3 gap-6 max-w-lg border-t border-stone-300/70 pt-6">
-          <div>
-            <div class="font-display font-extrabold text-xl text-slate-900">4 PM</div>
-            <div class="text-xs text-slate-500">Daily Schedule</div>
-          </div>
-          <div>
-            <div class="font-display font-extrabold text-xl text-slate-900">152.5K</div>
-            <div class="text-xs text-slate-500">Top Reel Likes</div>
-          </div>
-          <div>
-            <div class="font-display font-extrabold text-xl text-slate-900">Kerala</div>
-            <div class="text-xs text-slate-500">Visual Home</div>
-          </div>
+        <div class="mt-6 flex flex-wrap gap-6 text-xs">
+          <div><span class="font-display font-bold text-lg text-[#C8F34A]">153K+</span><span class="block text-neutral-400">Peak Reel Likes</span></div>
+          <div><span class="font-display font-bold text-lg text-white">4 PM</span><span class="block text-neutral-400">Daily Post</span></div>
+          <div><span class="font-display font-bold text-lg text-white">Kerala</span><span class="block text-neutral-400">Home Base</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Recent Instagram Works Archive -->
-  <section id="ig-archive" class="max-w-6xl mx-auto px-5 py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <!-- Instagram Archive ("Hot right now" 3-col Grid) -->
+  <section id="ig-archive" class="max-w-6xl mx-auto px-5 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
-        <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-amber-600">Latest Stories &amp; Reels</span>
-        <h2 class="mt-1 font-display font-extrabold text-2xl uppercase tracking-wide text-slate-900">Instagram Archive</h2>
+        <div class="eyebrow">Instagram Feed</div>
+        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Recent works</h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" data-ig-filter="all" class="ig-filter-btn px-4 py-2 text-[11px] font-display font-bold uppercase tracking-wider bg-slate-900 text-white">All (12)</button>
-        <button type="button" data-ig-filter="REELS" class="ig-filter-btn px-4 py-2 text-[11px] font-display font-bold uppercase tracking-wider bg-slate-100 text-slate-700 hover:bg-slate-200">Reels (10)</button>
-        <button type="button" data-ig-filter="FEED" class="ig-filter-btn px-4 py-2 text-[11px] font-display font-bold uppercase tracking-wider bg-slate-100 text-slate-700 hover:bg-slate-200">Carousels (2)</button>
-        <button type="button" data-ig-sort="latest" class="ig-sort-btn ml-2 px-3 py-2 text-[11px] font-display font-bold uppercase tracking-wider text-amber-600">Latest</button>
-        <button type="button" data-ig-sort="likes" class="ig-sort-btn px-3 py-2 text-[11px] font-display font-bold uppercase tracking-wider text-slate-400 hover:text-slate-900">Most Liked</button>
+        <button type="button" data-ig-filter="all" class="ig-filter-btn filter-chip active">All (12)</button>
+        <button type="button" data-ig-filter="REELS" class="ig-filter-btn filter-chip">Reels (10)</button>
+        <button type="button" data-ig-filter="FEED" class="ig-filter-btn filter-chip">Carousels (2)</button>
+        <button type="button" data-ig-sort="latest" class="ig-sort-btn ml-2 text-xs font-semibold text-[#111211]">Latest</button>
+        <button type="button" data-ig-sort="likes" class="ig-sort-btn text-xs font-semibold text-[#6B6D68] hover:text-[#111211]">Most Liked</button>
       </div>
     </div>
 
     <div id="igGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
 
-  <footer id="connect" class="bg-slate-50 border-t border-slate-200/80 text-slate-600">
-    <div class="max-w-6xl mx-auto px-5 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+  <footer id="connect" class="bg-[#141513] text-white mt-16">
+    <div class="max-w-6xl mx-auto px-5 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div>
-        <div class="font-display font-extrabold text-base tracking-[0.18em] uppercase text-slate-900">SANDEEP<span class="text-amber-500">.</span></div>
-        <p class="mt-3 text-xs leading-relaxed text-slate-500">Building offline-first Android tools at DarkMode Studio and capturing quiet light across Kerala.</p>
+        <div class="inline-flex items-center gap-2 font-display font-bold text-base">
+          <span class="w-6 h-6 rounded-full bg-[#C8F34A] text-[#111211] inline-flex items-center justify-center text-xs">&#10022;</span>
+          <span>Sandeep</span>
+        </div>
+        <p class="mt-2 text-xs text-neutral-400 max-w-sm">Offline-first Android engineering at DarkMode Studio &amp; daily Kerala photography on @canvasandcapture__.</p>
       </div>
-      <div>
-        <h4 class="font-display font-bold text-[11px] tracking-[0.18em] uppercase text-slate-900 mb-3">Pages</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/" class="hover:text-slate-900 transition-colors">Home Overview</a></li>
-          <li><a href="/apps" class="hover:text-slate-900 transition-colors">Applications (12)</a></li>
-          <li><a href="/photography" class="hover:text-slate-900 transition-colors">Photography Gallery</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-display font-bold text-[11px] tracking-[0.18em] uppercase text-slate-900 mb-3">Focus Areas</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/apps#catalog" class="hover:text-slate-900 transition-colors">Kotlin &amp; Jetpack Compose</a></li>
-          <li><a href="/apps#catalog" class="hover:text-slate-900 transition-colors">On-Device AI &amp; Vulkan</a></li>
-          <li><a href="/photography#ig-archive" class="hover:text-slate-900 transition-colors">Kerala Street &amp; Nature</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-display font-bold text-[11px] tracking-[0.18em] uppercase text-slate-900 mb-3">Let's Connect</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition-colors">GitHub &middot; darkmode-studio</a></li>
-          <li><a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition-colors">Instagram &middot; @canvasandcapture__</a></li>
-          <li class="text-slate-400">Kerala, India</li>
-        </ul>
+      <div class="flex flex-wrap items-center gap-6 text-xs text-neutral-300">
+        <a href="/" class="hover:text-[#C8F34A] transition-colors">Overview</a>
+        <a href="/apps" class="hover:text-[#C8F34A] transition-colors">Applications</a>
+        <a href="/photography" class="hover:text-[#C8F34A] transition-colors">Photography</a>
+        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">GitHub</a>
+        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">Instagram</a>
       </div>
     </div>
-    <div class="border-t border-slate-200/80 py-5 px-5 text-center text-[11px] text-slate-400">
-      &copy; 2026 Sandeep &mdash; DarkMode Studio &amp; Shutter Strokes. Drop photos into <code class="text-slate-500">/images</code> anytime.
+    <div class="border-t border-white/10 py-4 px-5 text-center text-[11px] text-neutral-500">
+      &copy; 2026 Sandeep &middot; Kerala, India
     </div>
   </footer>
   <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const drawer = document.getElementById('mobileDrawer');
-    if (menuBtn && drawer) menuBtn.addEventListener('click', () => drawer.classList.toggle('hidden'));
+    const mb = document.getElementById('menuBtn'), md = document.getElementById('mobileDrawer');
+    if (mb && md) mb.addEventListener('click', () => md.classList.toggle('hidden'));
   </script>
 
   <script>
     const IG_POSTS = [
-      { id: '18143484157724941', date: '2026-12-07', type: 'REELS', likes: 8, comments: 0, caption: 'Darkness outside, quiet lights within. A little December glow is all the night really needs.', permalink: 'https://www.instagram.com/reel/DgqIDmkPdeG/', viral: false },
-      { id: '18133129246841319', date: '2026-12-05', type: 'REELS', likes: 12, comments: 0, caption: 'December nights hit a little softer under the tree lights.', permalink: 'https://www.instagram.com/reel/DgjlJpXxrr4/', viral: false },
+      { id: '18143484157724941', date: '2026-12-07', type: 'REELS', likes: 10, comments: 0, caption: 'Darkness outside, quiet lights within. A little December glow is all the night really needs.', permalink: 'https://www.instagram.com/reel/DgqIDmkPdeG/', viral: false },
+      { id: '18133129246841319', date: '2026-12-05', type: 'REELS', likes: 14, comments: 0, caption: 'December nights hit a little softer under the tree lights.', permalink: 'https://www.instagram.com/reel/DgjlJpXxrr4/', viral: false },
       { id: '18121863239020950', date: '2026-11-30', type: 'REELS', likes: 153278, comments: 585, caption: 'It is December again.', permalink: 'https://www.instagram.com/reel/DgYDVwwM5tY/', viral: true },
-      { id: '17966997783237311', date: '2026-11-26', type: 'REELS', likes: 55, comments: 0, caption: 'Before November fades, one last quiet sunrise over the fields.', permalink: 'https://www.instagram.com/reel/DgN1IwyyFmN/', viral: false },
+      { id: '17966997783237311', date: '2026-11-26', type: 'REELS', likes: 54, comments: 0, caption: 'Before November fades, one last quiet sunrise over the fields.', permalink: 'https://www.instagram.com/reel/DgN1IwyyFmN/', viral: false },
       { id: '18008325281793987', date: '2026-11-22', type: 'REELS', likes: 28, comments: 0, caption: 'Tired again, and still blooming anyway.', permalink: 'https://www.instagram.com/reel/DgCt10aS2oh/', viral: false },
       { id: '18262295629308521', date: '2026-11-21', type: 'FEED', likes: 13, comments: 0, caption: 'Madhwa Sarovara reflections and layered frames from Udupi.', permalink: 'https://www.instagram.com/p/DgAfgY7EjmD/', viral: false },
       { id: '18117070021841195', date: '2026-11-21', type: 'REELS', likes: 71, comments: 0, caption: 'Warm shadows on old walls. Subtle, still, and unhurried.', permalink: 'https://www.instagram.com/reel/DgABUWxM6e6/', viral: false },
       { id: '18135985564743200', date: '2026-11-19', type: 'REELS', likes: 92, comments: 0, caption: 'One sunset at a time.', permalink: 'https://www.instagram.com/reel/Df7awVDyeju/', viral: false },
       { id: '18109634869981298', date: '2026-11-17', type: 'REELS', likes: 29, comments: 0, caption: 'Making space for the new dawn.', permalink: 'https://www.instagram.com/reel/Df1aEI3xptr/', viral: false },
-      { id: '17912729823595657', date: '2026-11-16', type: 'FEED', likes: 18, comments: 0, caption: 'The towering presence of Lord Shiva at Murudeshwar. Seeking blessings beneath the vast coastal sky.', permalink: 'https://www.instagram.com/p/DfzkX6LlE4j/', viral: false },
+      { id: '17912729823595657', date: '2026-11-16', type: 'FEED', likes: 19, comments: 0, caption: 'The towering presence of Lord Shiva at Murudeshwar. Seeking blessings beneath the vast coastal sky.', permalink: 'https://www.instagram.com/p/DfzkX6LlE4j/', viral: false },
       { id: '18007271718007249', date: '2026-11-12', type: 'REELS', likes: 26, comments: 1, caption: 'Quiet light, warm shadows, and a melody that stays.', permalink: 'https://www.instagram.com/reel/DfpGYCyRbR_/', viral: false },
       { id: '17995730781058106', date: '2026-11-05', type: 'REELS', likes: 21, comments: 0, caption: "At the end of the day, it's just you and your life. Enjoy it.", permalink: 'https://www.instagram.com/reel/DfXtx0sSBow/', viral: false }
     ];
@@ -255,21 +225,19 @@
       let list = IG_POSTS.filter(p => igFilter === 'all' || p.type === igFilter);
       list = [...list].sort((a, b) => igSort === 'likes' ? b.likes - a.likes : b.date.localeCompare(a.date));
       grid.innerHTML = list.map(p => `
-        <a href="${p.permalink}" target="_blank" rel="noopener noreferrer" class="card-hover border ${p.viral ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200 bg-white'} flex flex-col justify-between overflow-hidden">
-          <div class="aspect-[4/3] bg-slate-100 overflow-hidden">
+        <a href="${p.permalink}" target="_blank" rel="noopener noreferrer" class="artify-card overflow-hidden flex flex-col justify-between">
+          <div class="aspect-[4/3] bg-[#EAE9E4] overflow-hidden relative">
             <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/ig/${p.id}.jpg" alt="${p.caption.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover" />
+            ${p.viral ? '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#C8F34A] text-[#111211] text-[10px] font-bold">Featured</span>' : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between text-[10px] font-display font-bold tracking-[0.16em] uppercase text-slate-400">
-                <span>${p.type === 'REELS' ? 'Reel' : 'Carousel'} &middot; ${p.date}</span>
-                ${p.viral ? '<span class="text-amber-600">Featured</span>' : ''}
-              </div>
-              <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-800">"${p.caption}"</p>
+              <div class="text-[11px] font-semibold text-[#6B6D68]">${p.type === 'REELS' ? 'Reel' : 'Carousel'} &middot; ${p.date}</div>
+              <p class="mt-2 text-xs sm:text-sm text-[#111211] leading-relaxed">"${p.caption}"</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-display font-semibold text-slate-500">
+            <div class="mt-4 pt-3 border-t border-[#E2E1DC] flex items-center justify-between text-[11px] text-[#6B6D68]">
               <span>${fmtNum(p.likes)} likes &middot; ${p.comments} comments</span>
-              <span class="text-slate-900">Open &rarr;</span>
+              <span class="circle-arrow-btn">&rarr;</span>
             </div>
           </div>
         </a>
@@ -277,17 +245,13 @@
     }
     document.querySelectorAll('.ig-filter-btn').forEach(btn => btn.addEventListener('click', () => {
       igFilter = btn.dataset.igFilter;
-      document.querySelectorAll('.ig-filter-btn').forEach(b => {
-        const act = b.dataset.igFilter === igFilter;
-        b.className = `ig-filter-btn px-4 py-2 text-[11px] font-display font-bold uppercase tracking-wider ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
-      });
+      document.querySelectorAll('.ig-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.igFilter === igFilter));
       renderIg();
     }));
     document.querySelectorAll('.ig-sort-btn').forEach(btn => btn.addEventListener('click', () => {
       igSort = btn.dataset.igSort;
       document.querySelectorAll('.ig-sort-btn').forEach(b => {
-        const act = b.dataset.igSort === igSort;
-        b.className = `ig-sort-btn px-3 py-2 text-[11px] font-display font-bold uppercase tracking-wider ${act ? 'text-amber-600' : 'text-slate-400 hover:text-slate-900'}`;
+        b.className = `ig-sort-btn text-xs font-semibold ${b.dataset.igSort === igSort ? 'text-[#111211] underline' : 'text-[#6B6D68] hover:text-[#111211]'}`;
       });
       renderIg();
     }));

@@ -1,165 +1,139 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <title>Applications — DarkMode Studio | SANDEEP.</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applications — DarkMode Studio | Sandeep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Montserrat', 'system-ui', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    h1, h2, h3, h4, .font-display { font-family: 'Montserrat', system-ui, sans-serif; }
-    .card-hover { transition: transform 200ms ease, box-shadow 200ms ease; }
-    .card-hover:hover { transform: translateY(-3px); }
-  </style>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="bg-white text-slate-900 antialiased">
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-5 h-18 py-4 flex items-center justify-between gap-4">
-      <a href="/" class="flex flex-col leading-none">
-        <span class="font-display font-extrabold text-base tracking-[0.18em] uppercase text-slate-900">SANDEEP<span class="text-amber-500">.</span></span>
-        <span class="text-[9px] tracking-[0.22em] uppercase text-slate-400 mt-0.5">Studio &amp; Shutter</span>
+<body>
+  <header class="sticky top-0 z-40 bg-[#F5F4F0]/90 backdrop-blur-md border-b border-[#E2E1DC]">
+    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
+      <a href="/" class="inline-flex items-center gap-2 font-display font-bold text-base text-[#111211]">
+        <span class="w-6 h-6 rounded-full bg-[#111211] text-[#C8F34A] inline-flex items-center justify-center text-xs">&#10022;</span>
+        <span>Sandeep</span>
       </a>
-      <nav class="hidden md:flex items-center gap-8 text-xs font-display font-medium tracking-[0.14em] uppercase">
-        <a href="/" class="text-slate-600 hover:text-slate-900 transition-colors">Home</a>
-        <a href="/apps" class="text-amber-600 font-semibold border-b-2 border-amber-500 pb-0.5">Applications</a>
-        <a href="/photography" class="text-slate-600 hover:text-slate-900 transition-colors">Photography</a>
-        <a href="/#connect" class="text-slate-600 hover:text-slate-900 transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium">
+        <a href="/" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Overview</a>
+        <a href="/apps" class="text-[#111211] font-semibold">Applications</a>
+        <a href="/photography" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Photography</a>
+        <a href="/#connect" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Connect</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-slate-900 text-white text-[11px] font-display font-semibold tracking-wider uppercase hover:bg-slate-800 transition-colors">GitHub</a>
-        <button id="menuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#111211] text-white text-xs font-semibold hover:bg-[#252724] transition-colors">
+          GitHub
+        </a>
+        <button id="menuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-10 h-10 rounded-full border border-[#D4D4CE] bg-white flex items-center justify-center text-[#111211]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileDrawer" class="hidden md:hidden border-t border-slate-100 bg-white px-5 py-4 space-y-3 text-xs font-display font-semibold tracking-[0.15em] uppercase">
-      <a href="/" class="block py-1 text-slate-700">Home</a>
-      <a href="/apps" class="block py-1 text-slate-700">Applications (12)</a>
-      <a href="/photography" class="block py-1 text-slate-700">Photography (@canvasandcapture__)</a>
-      <a href="/#connect" class="block py-1 text-slate-700">Contact</a>
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-[#E2E1DC] bg-[#F5F4F0] px-5 py-4 space-y-2.5 text-xs font-medium">
+      <a href="/" class="block py-1 text-[#111211]">Overview</a>
+      <a href="/apps" class="block py-1 text-[#111211]">Applications (12)</a>
+      <a href="/photography" class="block py-1 text-[#111211]">Photography (@canvasandcapture__)</a>
+      <a href="/#connect" class="block py-1 text-[#111211]">Connect</a>
     </div>
   </header>
 
-  <!-- Rounded Hero Banner (WANDER.ph style) -->
-  <section class="max-w-6xl mx-auto px-5 pt-6 pb-10">
-    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white px-8 py-16 sm:py-20 text-center shadow-lg">
-      <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/apps-hero.jpg" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-30" />
-      <div class="relative z-10 max-w-2xl mx-auto">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-[11px] font-display font-semibold tracking-[0.2em] uppercase text-amber-300 mb-4">
-          DarkMode Studio &middot; 12 Android Builds
-        </span>
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
-          DARKMODE STUDIO
+  <!-- Hero Banner -->
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-8">
+    <div class="dark-banner p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-8">
+        <span class="eyebrow text-[#C8F34A]">DarkMode Studio &middot; 12 Repositories</span>
+        <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl leading-tight">
+          Offline-first <span class="text-[#C8F34A]">Android builds</span>
         </h1>
-        <p class="mt-4 text-sm text-slate-200 leading-relaxed">
-          Offline-first Android apps built with Kotlin, Jetpack Compose, NCNN Vulkan, and Media3 — tuned for Snapdragon 4 Gen 1 and compiled via GitHub Actions.
+        <p class="mt-4 text-xs sm:text-sm text-neutral-300 max-w-xl leading-relaxed">
+          Built with Kotlin, Jetpack Compose, NCNN Vulkan, ONNX, and Media3 — tuned for Snapdragon 4 Gen 1 and compiled via GitHub Actions.
         </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          <a href="#catalog" class="px-6 py-3 rounded-full bg-white text-slate-900 font-display font-bold text-xs tracking-wider uppercase hover:bg-slate-100 transition-colors">
-            Browse 12 Apps
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#catalog" class="btn-pill-light">
+            <span>Browse 12 apps</span>
+            <span class="arrow-circle">&rarr;</span>
           </a>
-          <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-white/60 text-white font-display font-bold text-xs tracking-wider uppercase hover:bg-white hover:text-slate-900 transition-colors">
-            GitHub Profile
-          </a>
+        </div>
+      </div>
+      <div class="md:col-span-4 grid grid-cols-2 gap-3 text-center">
+        <div class="rounded-2xl bg-white/10 p-5">
+          <div class="font-display font-bold text-2xl text-[#C8F34A]">12</div>
+          <div class="text-[11px] text-neutral-300 mt-1">Total Apps</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 p-5">
+          <div class="font-display font-bold text-2xl text-white">CI/CD</div>
+          <div class="text-[11px] text-neutral-300 mt-1">arm64-v8a APKs</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Apps Catalog in Rounded Container (WANDER.ph Top Destinations style) -->
-  <section id="catalog" class="max-w-6xl mx-auto px-5 pb-20">
-    <div class="rounded-3xl bg-slate-100 p-6 sm:p-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">All Applications</h2>
-          <p class="mt-1 text-xs sm:text-sm text-slate-600">Tap any card to inspect architecture highlights, tech stack, and repository links.</p>
-        </div>
-        <input id="appSearchInput" type="search" placeholder="Search apps, Kotlin, AI..." class="px-4 py-2.5 rounded-full border border-slate-300 bg-white text-xs focus:outline-none focus:border-slate-900 min-w-[230px]" />
+  <!-- Catalog Grid ("Hot right now" card style) -->
+  <section id="catalog" class="max-w-6xl mx-auto px-5 py-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="eyebrow">Application Archive</div>
+        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">All builds</h2>
       </div>
-
-      <div class="flex flex-wrap gap-2 mb-8">
-        <button type="button" data-cat="all" class="app-cat-btn px-5 py-2 rounded-full text-xs font-display font-semibold bg-slate-900 text-white">All (12)</button>
-        <button type="button" data-cat="photo-ai" class="app-cat-btn px-5 py-2 rounded-full text-xs font-display font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400">Photo &amp; AI (5)</button>
-        <button type="button" data-cat="typo-design" class="app-cat-btn px-5 py-2 rounded-full text-xs font-display font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400">Typography (3)</button>
-        <button type="button" data-cat="utilities" class="app-cat-btn px-5 py-2 rounded-full text-xs font-display font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400">Utilities (4)</button>
-      </div>
-
-      <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      <div id="appsEmpty" class="hidden py-12 text-center text-xs text-slate-500">No matching applications found.</div>
+      <input id="appSearchInput" type="search" placeholder="Search apps, Kotlin, AI..." class="px-5 py-2.5 rounded-full border border-[#D4D4CE] bg-white text-xs focus:outline-none focus:border-[#111211] min-w-[230px]" />
     </div>
+
+    <div class="flex flex-wrap gap-2 mb-8">
+      <button type="button" data-cat="all" class="app-cat-btn filter-chip active">All (12)</button>
+      <button type="button" data-cat="photo-ai" class="app-cat-btn filter-chip">Photo &amp; AI (5)</button>
+      <button type="button" data-cat="typo-design" class="app-cat-btn filter-chip">Typography (3)</button>
+      <button type="button" data-cat="utilities" class="app-cat-btn filter-chip">Utilities (4)</button>
+    </div>
+
+    <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="appsEmpty" class="hidden py-12 text-center text-xs text-[#6B6D68]">No matching applications found.</div>
   </section>
 
-  <!-- App Detail Modal -->
-  <div id="appModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 relative shadow-2xl">
-      <button id="closeModalBtn" type="button" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">&times;</button>
-      <div id="modalMeta" class="text-[11px] font-display font-semibold uppercase tracking-wider text-amber-600"></div>
-      <h3 id="modalTitle" class="mt-2 font-display font-extrabold text-xl text-slate-900"></h3>
-      <p id="modalDesc" class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-      <ul id="modalHighlights" class="mt-4 space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-4"></ul>
+  <!-- Modal -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[26px] border border-[#E2E1DC] max-w-lg w-full p-7 sm:p-8 relative">
+      <button id="closeModalBtn" type="button" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F5F4F0] hover:bg-[#C8F34A] flex items-center justify-center text-[#111211]">&times;</button>
+      <div id="modalMeta" class="eyebrow"></div>
+      <h3 id="modalTitle" class="mt-2 font-display font-bold text-2xl text-[#111211]"></h3>
+      <p id="modalDesc" class="mt-2.5 text-xs sm:text-sm text-[#6B6D68] leading-relaxed"></p>
+      <ul id="modalHighlights" class="mt-4 space-y-2 text-xs text-[#111211] border-t border-[#E2E1DC] pt-4"></ul>
       <div id="modalTags" class="mt-4 flex flex-wrap gap-1.5"></div>
       <div class="mt-6">
-        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-2.5 rounded-full bg-slate-900 text-white text-xs font-display font-bold uppercase tracking-wider hover:bg-slate-800">
-          Open on GitHub &rarr;
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill-dark">
+          <span>Open repository</span>
+          <span class="arrow-circle">&rarr;</span>
         </a>
       </div>
     </div>
   </div>
 
-  <footer id="connect" class="bg-slate-50 border-t border-slate-200/80 text-slate-600">
-    <div class="max-w-6xl mx-auto px-5 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+  <footer id="connect" class="bg-[#141513] text-white mt-16">
+    <div class="max-w-6xl mx-auto px-5 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div>
-        <div class="font-display font-extrabold text-base tracking-[0.18em] uppercase text-slate-900">SANDEEP<span class="text-amber-500">.</span></div>
-        <p class="mt-3 text-xs leading-relaxed text-slate-500">Building offline-first Android tools at DarkMode Studio and capturing quiet light across Kerala.</p>
+        <div class="inline-flex items-center gap-2 font-display font-bold text-base">
+          <span class="w-6 h-6 rounded-full bg-[#C8F34A] text-[#111211] inline-flex items-center justify-center text-xs">&#10022;</span>
+          <span>Sandeep</span>
+        </div>
+        <p class="mt-2 text-xs text-neutral-400 max-w-sm">Offline-first Android engineering at DarkMode Studio &amp; daily Kerala photography on @canvasandcapture__.</p>
       </div>
-      <div>
-        <h4 class="font-display font-bold text-[11px] tracking-[0.18em] uppercase text-slate-900 mb-3">Pages</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/" class="hover:text-slate-900 transition-colors">Home Overview</a></li>
-          <li><a href="/apps" class="hover:text-slate-900 transition-colors">Applications (12)</a></li>
-          <li><a href="/photography" class="hover:text-slate-900 transition-colors">Photography Gallery</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-display font-bold text-[11px] tracking-[0.18em] uppercase text-slate-900 mb-3">Focus Areas</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/apps#catalog" class="hover:text-slate-900 transition-colors">Kotlin &amp; Jetpack Compose</a></li>
-          <li><a href="/apps#catalog" class="hover:text-slate-900 transition-colors">On-Device AI &amp; Vulkan</a></li>
-          <li><a href="/photography#ig-archive" class="hover:text-slate-900 transition-colors">Kerala Street &amp; Nature</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-display font-bold text-[11px] tracking-[0.18em] uppercase text-slate-900 mb-3">Let's Connect</h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition-colors">GitHub &middot; darkmode-studio</a></li>
-          <li><a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition-colors">Instagram &middot; @canvasandcapture__</a></li>
-          <li class="text-slate-400">Kerala, India</li>
-        </ul>
+      <div class="flex flex-wrap items-center gap-6 text-xs text-neutral-300">
+        <a href="/" class="hover:text-[#C8F34A] transition-colors">Overview</a>
+        <a href="/apps" class="hover:text-[#C8F34A] transition-colors">Applications</a>
+        <a href="/photography" class="hover:text-[#C8F34A] transition-colors">Photography</a>
+        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">GitHub</a>
+        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">Instagram</a>
       </div>
     </div>
-    <div class="border-t border-slate-200/80 py-5 px-5 text-center text-[11px] text-slate-400">
-      &copy; 2026 Sandeep &mdash; DarkMode Studio &amp; Shutter Strokes. Drop photos into <code class="text-slate-500">/images</code> anytime.
+    <div class="border-t border-white/10 py-4 px-5 text-center text-[11px] text-neutral-500">
+      &copy; 2026 Sandeep &middot; Kerala, India
     </div>
   </footer>
   <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const drawer = document.getElementById('mobileDrawer');
-    if (menuBtn && drawer) menuBtn.addEventListener('click', () => drawer.classList.toggle('hidden'));
+    const mb = document.getElementById('menuBtn'), md = document.getElementById('mobileDrawer');
+    if (mb && md) mb.addEventListener('click', () => md.classList.toggle('hidden'));
   </script>
 
   <script>
@@ -186,18 +160,18 @@
       if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
       grid.innerHTML = list.map(a => `
-        <button type="button" data-app-id="${a.id}" class="app-card card-hover text-left rounded-2xl bg-white p-6 border border-slate-200/80 flex flex-col justify-between shadow-sm">
+        <button type="button" data-app-id="${a.id}" class="app-card artify-card text-left p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-[11px] font-display font-semibold text-slate-400">
-              <span>${a.language}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] ${a.isPrivate ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-emerald-700'}">${a.isPrivate ? 'Private' : 'Public'}</span>
+            <div class="flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-[#6B6D68]">${a.language}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] ${a.isPrivate ? 'bg-[#F5F4F0] text-[#6B6D68]' : 'bg-[#C8F34A] text-[#111211]'}">${a.isPrivate ? 'Private' : 'Public'}</span>
             </div>
-            <h3 class="mt-3 font-display font-bold text-base text-slate-900">${a.name}</h3>
-            <p class="mt-2 text-xs text-slate-600 leading-relaxed">${a.description}</p>
+            <h3 class="mt-3 font-display font-bold text-lg text-[#111211]">${a.name}</h3>
+            <p class="mt-2 text-xs text-[#6B6D68] leading-relaxed">${a.description}</p>
           </div>
-          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-display font-semibold text-slate-500">
-            <span>Updated ${a.pushedAt}</span>
-            <span class="text-slate-900">Details &rarr;</span>
+          <div class="mt-5 pt-4 border-t border-[#E2E1DC] flex items-center justify-between text-[11px] text-[#6B6D68]">
+            <span>${a.pushedAt}</span>
+            <span class="circle-arrow-btn">&rarr;</span>
           </div>
         </button>
       `).join('');
@@ -209,17 +183,14 @@
       document.getElementById('modalMeta').textContent = `${a.language} · ${a.isPrivate ? 'Private' : 'Public'} · ${a.pushedAt}`;
       document.getElementById('modalTitle').textContent = a.name;
       document.getElementById('modalDesc').textContent = a.description;
-      document.getElementById('modalHighlights').innerHTML = a.highlights.map(h => `<li class="flex gap-2"><span class="text-amber-500 font-bold">&bull;</span><span>${h}</span></li>`).join('');
-      document.getElementById('modalTags').innerHTML = a.tags.map(t => `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-[10px] font-display font-semibold text-slate-600">${t}</span>`).join('');
+      document.getElementById('modalHighlights').innerHTML = a.highlights.map(h => `<li class="flex gap-2"><span class="text-[#111211] font-bold">&bull;</span><span>${h}</span></li>`).join('');
+      document.getElementById('modalTags').innerHTML = a.tags.map(t => `<span class="px-3 py-1 rounded-full bg-[#F5F4F0] text-[10px] font-semibold text-[#111211]">${t}</span>`).join('');
       document.getElementById('modalLink').href = a.url;
       document.getElementById('appModal').classList.remove('hidden');
     }
     document.querySelectorAll('.app-cat-btn').forEach(btn => btn.addEventListener('click', () => {
       appCat = btn.dataset.cat;
-      document.querySelectorAll('.app-cat-btn').forEach(b => {
-        const act = b.dataset.cat === appCat;
-        b.className = `app-cat-btn px-5 py-2 rounded-full text-xs font-display font-semibold ${act ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-400'}`;
-      });
+      document.querySelectorAll('.app-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === appCat));
       renderApps();
     }));
     document.getElementById('appSearchInput').addEventListener('input', e => { appQuery = e.target.value; renderApps(); });
