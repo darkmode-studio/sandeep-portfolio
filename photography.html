@@ -9,6 +9,91 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="/styles.css" />
+
+  <style>
+    .orbital-stage {
+      position: relative;
+      width: 100%;
+      height: 620px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #20221E 0%, #141513 72%);
+      border: 1px solid #2A2C27;
+      box-shadow: 0 24px 60px -20px rgba(17, 18, 17, 0.35);
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .orbital-stage.light-stage {
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #EAE9E4 75%);
+      border-color: #E2E1DC;
+      box-shadow: 0 20px 50px -20px rgba(17, 18, 17, 0.12);
+    }
+    .orbital-ring-guide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border: 1px dashed rgba(200, 243, 74, 0.16);
+      pointer-events: none;
+    }
+    .orbital-stage.light-stage .orbital-ring-guide {
+      border-color: rgba(17, 18, 17, 0.1);
+    }
+    .orbital-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 156px;
+      height: 118px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1D1F1B;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .orbital-stage.light-stage .orbital-card {
+      background: #FFFFFF;
+      border-color: rgba(17, 18, 17, 0.12);
+      box-shadow: 0 16px 32px rgba(17, 18, 17, 0.12);
+    }
+    .orbital-card:hover {
+      border-color: #C8F34A;
+      box-shadow: 0 0 0 3px rgba(200, 243, 74, 0.35), 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+    .orbital-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .orbital-card-badge {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: rgba(17, 18, 17, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .orbital-stage { height: 500px; }
+      .orbital-card { width: 114px; height: 86px; border-radius: 14px; }
+    }
+    #orbitPhaseSlider { accent-color: #C8F34A; }
+  </style>
 </head>
 <body>
   <header class="sticky top-0 z-40 bg-[#F5F4F0]/90 backdrop-blur-md border-b border-[#E2E1DC]">
@@ -158,24 +243,86 @@
     </div>
   </section>
 
-  <!-- Instagram Archive ("Hot right now" 3-col Grid) -->
+  <!-- Instagram Archive (Scroll-Driven Orbital Archive + Classic Grid Toggle) -->
   <section id="ig-archive" class="max-w-6xl mx-auto px-5 py-10">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
       <div>
-        <div class="eyebrow">Instagram Feed</div>
-        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Recent works</h2>
+        <div class="eyebrow">Instagram Feed &middot; Scroll-Driven Orbital Archive</div>
+        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Recent works in orbit</h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" data-ig-filter="all" class="ig-filter-btn filter-chip active">All (12)</button>
         <button type="button" data-ig-filter="REELS" class="ig-filter-btn filter-chip">Reels (10)</button>
         <button type="button" data-ig-filter="FEED" class="ig-filter-btn filter-chip">Carousels (2)</button>
-        <button type="button" data-ig-sort="latest" class="ig-sort-btn ml-2 text-xs font-semibold text-[#111211]">Latest</button>
+        <button type="button" data-ig-sort="latest" class="ig-sort-btn ml-2 text-xs font-semibold text-[#111211] underline">Latest</button>
         <button type="button" data-ig-sort="likes" class="ig-sort-btn text-xs font-semibold text-[#6B6D68] hover:text-[#111211]">Most Liked</button>
       </div>
     </div>
 
-    <div id="igGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-4 py-3 rounded-2xl bg-white border border-[#E2E1DC]">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="viewToggleBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111211] text-white hover:bg-[#252724] transition">
+          View: Orbital Spiral
+        </button>
+        <button id="stageThemeBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAE9E4] text-[#111211] hover:bg-[#DFDDD6] transition">
+          Stage: Charcoal
+        </button>
+        <button id="autoOrbitBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C8F34A] text-[#111211] transition">
+          Auto-Orbit: On
+        </button>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-medium text-[#6B6D68]">Orbit Phase</span>
+        <input id="orbitPhaseSlider" type="range" min="0" max="6.28" step="0.02" value="0" class="w-28 sm:w-40" />
+      </div>
+    </div>
+
+    <div id="orbitalStage" class="orbital-stage">
+      <div class="orbital-ring-guide" style="width: 340px; height: 250px;"></div>
+      <div class="orbital-ring-guide" style="width: 580px; height: 400px;"></div>
+      <div class="orbital-ring-guide" style="width: 820px; height: 530px;"></div>
+
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none z-20 px-4">
+        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] bg-[#C8F34A] text-[#111211] mb-3">
+          @canvasandcapture__
+        </span>
+        <h3 id="centerTitle" class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+          SHUTTER STROKES
+        </h3>
+        <p id="centerSub" class="mt-2 text-xs sm:text-sm text-neutral-300 max-w-xs">
+          Scroll page or drag slider to revolve &middot; Click any frame to inspect
+        </p>
+      </div>
+
+      <div id="orbitalCardsLayer" class="absolute inset-0"></div>
+    </div>
+
+    <div id="igGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-2"></div>
   </section>
+
+  <!-- Lightbox Modal -->
+  <div id="igLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="max-w-2xl w-full bg-[#141513] text-white rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <div class="bg-black flex items-center justify-center max-h-[60vh] overflow-hidden">
+        <img id="lbImg" src="" alt="" class="w-full max-h-[60vh] object-contain" />
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="flex items-center justify-between text-xs text-neutral-400">
+          <span id="lbMeta" class="font-semibold text-[#C8F34A]"></span>
+          <span id="lbStats"></span>
+        </div>
+        <p id="lbCaption" class="text-sm text-neutral-100 leading-relaxed"></p>
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+          <a id="lbLink" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C8F34A] text-[#111211] text-xs font-bold hover:brightness-95 transition">
+            Open on Instagram &rarr;
+          </a>
+          <button id="lbClose" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer id="connect" class="bg-[#141513] text-white mt-16">
     <div class="max-w-6xl mx-auto px-5 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -219,15 +366,73 @@
       { id: '17995730781058106', date: '2026-11-05', type: 'REELS', likes: 21, comments: 0, caption: "At the end of the day, it's just you and your life. Enjoy it.", permalink: 'https://www.instagram.com/reel/DfXtx0sSBow/', viral: false }
     ];
     let igFilter = 'all', igSort = 'latest';
+    let orbitPhase = 0, autoOrbit = true, isGridView = false, isLightStage = false, cardEls = [];
+
+    const orbitalStage = document.getElementById('orbitalStage');
+    const orbitalCardsLayer = document.getElementById('orbitalCardsLayer');
+    const igGrid = document.getElementById('igGrid');
+    const orbitPhaseSlider = document.getElementById('orbitPhaseSlider');
+    const autoOrbitBtn = document.getElementById('autoOrbitBtn');
+    const viewToggleBtn = document.getElementById('viewToggleBtn');
+    const stageThemeBtn = document.getElementById('stageThemeBtn');
+    const centerTitle = document.getElementById('centerTitle');
+    const centerSub = document.getElementById('centerSub');
+    const lb = document.getElementById('igLightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbMeta = document.getElementById('lbMeta');
+    const lbStats = document.getElementById('lbStats');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbLink = document.getElementById('lbLink');
+
     function fmtNum(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n); }
+    function imgSrc(id) { return `images/ig/${id}.jpg`; }
+
+    function openLightbox(p) {
+      lbImg.src = imgSrc(p.id);
+      lbImg.alt = p.caption;
+      lbMeta.textContent = (p.type === 'REELS' ? 'Reel' : 'Carousel') + ' · ' + p.date;
+      lbStats.textContent = fmtNum(p.likes) + ' likes · ' + p.comments + ' comments';
+      lbCaption.textContent = '"' + p.caption + '"';
+      lbLink.href = p.permalink;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    document.getElementById('lbClose').addEventListener('click', () => {
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    });
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      }
+    });
+
     function renderIg() {
-      const grid = document.getElementById('igGrid');
       let list = IG_POSTS.filter(p => igFilter === 'all' || p.type === igFilter);
       list = [...list].sort((a, b) => igSort === 'likes' ? b.likes - a.likes : b.date.localeCompare(a.date));
-      grid.innerHTML = list.map(p => `
+
+      orbitalCardsLayer.innerHTML = '';
+      cardEls = list.map((p) => {
+        const el = document.createElement('div');
+        el.className = 'orbital-card';
+        el.innerHTML = `
+          <img src="${imgSrc(p.id)}" alt="${p.caption.replace(/"/g, '&quot;')}" />
+          <div class="orbital-card-badge">
+            <span>${p.type === 'REELS' ? 'Reel' : 'Carousel'}</span>
+            <span>&#9829; ${fmtNum(p.likes)}</span>
+          </div>
+        `;
+        el.addEventListener('click', () => openLightbox(p));
+        orbitalCardsLayer.appendChild(el);
+        return el;
+      });
+
+      igGrid.innerHTML = list.map(p => `
         <a href="${p.permalink}" target="_blank" rel="noopener noreferrer" class="artify-card overflow-hidden flex flex-col justify-between">
           <div class="aspect-[4/3] bg-[#EAE9E4] overflow-hidden relative">
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/ig/${p.id}.jpg" alt="${p.caption.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover" />
+            <img src="${imgSrc(p.id)}" alt="${p.caption.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover" />
             ${p.viral ? '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#C8F34A] text-[#111211] text-[10px] font-bold">Featured</span>' : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
@@ -243,6 +448,33 @@
         </a>
       `).join('');
     }
+
+    function renderOrbit() {
+      if (autoOrbit && !isGridView) {
+        orbitPhase += 0.0045;
+        orbitPhaseSlider.value = (orbitPhase % (Math.PI * 2)).toFixed(2);
+      }
+      if (!isGridView && cardEls.length > 0) {
+        const rect = orbitalStage.getBoundingClientRect();
+        const rx = Math.min(rect.width * 0.37, 380);
+        const ry = Math.min(rect.height * 0.35, 220);
+        const n = cardEls.length;
+        cardEls.forEach((card, i) => {
+          const angle = orbitPhase + (i / n) * Math.PI * 2;
+          const spiralArm = 0.65 + 0.36 * Math.sin(angle * 0.5 + i * 0.45);
+          const x = Math.cos(angle) * rx * spiralArm;
+          const y = Math.sin(angle) * ry * spiralArm;
+          const depth = (Math.sin(angle) + 1) * 0.5;
+          const scale = 0.72 + depth * 0.42;
+          const tilt = (Math.cos(angle) * 9).toFixed(1);
+          card.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${tilt}deg)`;
+          card.style.zIndex = Math.round(depth * 30);
+          card.style.opacity = (0.48 + depth * 0.52).toFixed(2);
+        });
+      }
+      requestAnimationFrame(renderOrbit);
+    }
+
     document.querySelectorAll('.ig-filter-btn').forEach(btn => btn.addEventListener('click', () => {
       igFilter = btn.dataset.igFilter;
       document.querySelectorAll('.ig-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.igFilter === igFilter));
@@ -255,7 +487,46 @@
       });
       renderIg();
     }));
+
+    autoOrbitBtn.addEventListener('click', () => {
+      autoOrbit = !autoOrbit;
+      autoOrbitBtn.textContent = autoOrbit ? 'Auto-Orbit: On' : 'Auto-Orbit: Off';
+      autoOrbitBtn.className = autoOrbit
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C8F34A] text-[#111211] transition'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAE9E4] text-[#111211] transition';
+    });
+    orbitPhaseSlider.addEventListener('input', () => {
+      autoOrbit = false;
+      autoOrbitBtn.textContent = 'Auto-Orbit: Off';
+      autoOrbitBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAE9E4] text-[#111211] transition';
+      orbitPhase = parseFloat(orbitPhaseSlider.value);
+    });
+    viewToggleBtn.addEventListener('click', () => {
+      isGridView = !isGridView;
+      viewToggleBtn.textContent = isGridView ? 'View: Classic Grid' : 'View: Orbital Spiral';
+      orbitalStage.classList.toggle('hidden', isGridView);
+      igGrid.classList.toggle('hidden', !isGridView);
+    });
+    stageThemeBtn.addEventListener('click', () => {
+      isLightStage = !isLightStage;
+      stageThemeBtn.textContent = isLightStage ? 'Stage: Alabaster' : 'Stage: Charcoal';
+      orbitalStage.classList.toggle('light-stage', isLightStage);
+      centerTitle.classList.toggle('text-white', !isLightStage);
+      centerTitle.classList.toggle('text-[#111211]', isLightStage);
+      centerTitle.classList.toggle('drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]', !isLightStage);
+      centerSub.classList.toggle('text-neutral-300', !isLightStage);
+      centerSub.classList.toggle('text-[#6B6D68]', isLightStage);
+    });
+
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const dy = window.scrollY - lastY;
+      lastY = window.scrollY;
+      orbitPhase += dy * 0.004;
+    }, { passive: true });
+
     renderIg();
+    requestAnimationFrame(renderOrbit);
   </script>
 </body>
 </html>
