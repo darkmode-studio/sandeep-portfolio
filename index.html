@@ -1,358 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canvas &amp; Capture — Photography &amp; DarkMode Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandeep · Canvas &amp; Capture</title>
+  <meta name="description" content="Mobile photography from Kerala and Android apps for photographers and designers. Explore Shutter Strokes and DarkMode Studio by Sandeep.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:title" content="Sandeep · Canvas &amp; Capture">
+  <meta property="og:description" content="Mobile photography from Kerala and Android apps for photographers and designers. Explore Shutter Strokes and DarkMode Studio by Sandeep.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://canvasandcapture.vercel.app/images/best-1.jpg">
+  <link rel="canonical" href="https://canvasandcapture.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/portfolio.js"></script>
 </head>
-<body class="bg-[#F5F4F0] text-[#111211]">
-
-  <!-- Top Navbar (Artify clean bar) -->
-  <header class="sticky top-0 z-40 bg-[#F5F4F0]/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
-      <a href="/" class="inline-flex items-center gap-2 font-display font-bold text-base text-[#111211]">
-        <span class="text-lg leading-none">&#10022;</span>
-        <span>Canvas &amp; Capture</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-[#6B6D68]">
-        <a href="/" class="text-[#111211] font-semibold">Explore</a>
-        <a href="/apps" class="hover:text-[#111211] transition-colors">Applications</a>
-        <a href="/photography" class="hover:text-[#111211] transition-colors">Photography</a>
-        <a href="#connect" class="hover:text-[#111211] transition-colors">About</a>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">Canvas &amp; Capture</a>
+      <nav id="nav" aria-label="Main">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/photography">Photography</a>
+        <a href="/apps">Apps</a>
+        <a href="/#about">About</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="/apps" aria-label="Search apps" class="w-9 h-9 rounded-full bg-white border border-[#E2E1DC] flex items-center justify-center text-[#111211] hover:border-[#111211] transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </a>
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#111211] text-white text-xs font-semibold hover:bg-[#252724] transition-colors">
-          GitHub
-        </a>
-        <button id="menuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-9 h-9 rounded-full border border-[#D4D4CE] bg-white flex items-center justify-center text-[#111211]">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+      <div class="actions">
+        <a class="btn social" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener" aria-label="Instagram, @canvasandcapture__"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg><span>Instagram</span></a>
+        <button class="icon menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button>
       </div>
-    </div>
-    <div id="mobileDrawer" class="hidden md:hidden border-t border-[#E2E1DC] bg-[#F5F4F0] px-5 py-4 space-y-2.5 text-xs font-medium">
-      <a href="/" class="block py-1 text-[#111211]">Explore</a>
-      <a href="/apps" class="block py-1 text-[#111211]">Applications (12)</a>
-      <a href="/photography" class="block py-1 text-[#111211]">Photography (17 likes)</a>
-      <a href="#connect" class="block py-1 text-[#111211]">About</a>
     </div>
   </header>
-
-  <!-- 1. HERO (Artify-style Light Canvas + Visible Acid-Lime Halo + Orbit Ring) -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-white via-[#F7F7F4] to-[#F5F4F0] pt-8 pb-14">
-    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-6 relative z-10">
-        <h1 class="font-display font-bold text-4xl sm:text-[56px] leading-[1.03] tracking-tight text-[#111211]">
-          Discover<br />Code &amp; Light
-        </h1>
-        <p class="mt-4 text-base text-[#6B6D68] font-normal">
-          Build. Capture. Be inspired.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="/apps" class="btn-pill-dark">
-            <span>Explore portfolio</span>
-            <span class="arrow-circle">&rarr;</span>
-          </a>
+  <main id="main">
+    <section class="wrap hero">
+      <div class="intro">
+        <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg> Kerala, India</p>
+        <h1>Hi, I’m<br><em>Sandeep.</em></h1>
+        <p class="lede">I photograph everyday life in Kerala and build Android apps for photographers and designers.</p>
+        <div class="buttons">
+          <a class="btn solid" href="/photography"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 1.5-2h5L16 6h3.5A2.5 2.5 0 0 1 22 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-9A2.5 2.5 0 0 1 4.5 6Z"/><circle cx="12" cy="12.8" r="4"/><path d="M18.5 9h.01"/></svg> Photography</a>
+          <a class="btn" href="/apps"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg> Explore apps</a>
         </div>
       </div>
-
-      <!-- Right Composition: Exposed Acid-Lime Circle + Thin Orbit Ring + Framed Photo + Floating Stat Pill -->
-      <div class="lg:col-span-6 relative flex items-center justify-center min-h-[340px] sm:min-h-[400px]">
-        <!-- Thin Orbit SVG -->
-        <svg viewBox="0 0 420 420" class="absolute w-[340px] sm:w-[410px] h-[340px] sm:h-[410px] pointer-events-none" fill="none">
-          <ellipse cx="210" cy="210" rx="195" ry="125" transform="rotate(-18 210 210)" stroke="#111211" stroke-width="0.7" opacity="0.28" />
-          <path d="M58 108 l6 2 l2 6 l2 -6 l6 -2 l-6 -2 l-2 -6 l-2 6 z" fill="#111211" />
+      <div class="prints" role="group" aria-label="Featured photographs">
+        <button class="print back" type="button" data-frame="after-rain" aria-label="Enlarge After the rain"><img src="/images/about-1.jpg" width="1512" height="1872" alt="Bright red flowers and rain on green leaves"></button>
+        <button class="print front" type="button" data-frame="courtyard" aria-label="Enlarge Courtyard in bloom"><img src="/images/best-1.jpg" fetchpriority="high" width="872" height="1080" alt="A sunlit courtyard with bright bougainvillea and a tiled roof"></button>
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="59"/>
+          <text><textPath href="#ring" textLength="275">SHUTTER STROKES  ✦  KERALA, INDIA  ✦  </textPath></text>
+          <g transform="translate(31 31) scale(2.4)" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 1.5-2h5L16 6h3.5A2.5 2.5 0 0 1 22 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-9A2.5 2.5 0 0 1 4.5 6Z"/><circle cx="12" cy="12.8" r="4"/><path d="M18.5 9h.01"/></g>
         </svg>
-
-        <!-- Exposed Bright Acid-Lime Circle -->
-        <div class="w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-[#C8F34A] -translate-x-8 -translate-y-4"></div>
-
-        <!-- Masked Circular/Rounded Portrait Photo sitting over the lime halo -->
-        <div class="absolute w-64 h-72 sm:w-72 sm:h-80 rounded-[36px] overflow-hidden shadow-xl translate-x-4 translate-y-2 border-4 border-white">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/hero-main.jpg" alt="Kerala sunset frame by @canvasandcapture__" class="w-full h-full object-cover" />
-        </div>
-
-        <!-- Floating White Stat Pill (250K+ style) -->
-        <div class="absolute top-8 right-2 sm:right-6 z-20 bg-white/95 backdrop-blur-sm border border-[#E2E1DC] rounded-full px-4 py-2 flex items-center gap-3 shadow-md">
-          <div class="flex -space-x-2">
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-white" />
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-streets.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-white" />
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-coastal.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-white" />
-          </div>
-          <div class="leading-tight">
-            <div class="font-display font-bold text-xs text-[#111211]">153K+</div>
-            <div class="text-[10px] text-[#6B6D68]">top reel likes</div>
-          </div>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 2. FEATURED WORK (Left intro + 3 Tall Photo Cards with Bottom Pill & Arrow) -->
-  <section class="max-w-6xl mx-auto px-5 py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-3 pt-2">
-        <div class="eyebrow">Featured Studio</div>
-        <h2 class="mt-2 font-display font-bold text-2xl text-[#111211] leading-snug">
-          Disciplines shaping my craft
-        </h2>
-        <a href="/apps" class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#111211] hover:underline">
-          See all apps &rarr;
-        </a>
-      </div>
-
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <a href="/apps" class="artify-card overflow-hidden relative aspect-[4/4.6] group">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="Photo & AI" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-            <div class="flex items-center gap-2.5">
-              <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="" class="w-7 h-7 rounded-full object-cover border border-white/60" />
-              <div>
-                <div class="font-display font-bold text-xs">Photo &amp; AI</div>
-                <div class="text-[10px] text-neutral-300">5 Kotlin apps</div>
-              </div>
-            </div>
-            <span class="circle-arrow-btn">&rarr;</span>
-          </div>
-        </a>
-
-        <a href="/apps" class="artify-card overflow-hidden relative aspect-[4/4.6] group">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-streets.jpg" alt="Typography" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-            <div class="flex items-center gap-2.5">
-              <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-2.jpg" alt="" class="w-7 h-7 rounded-full object-cover border border-white/60" />
-              <div>
-                <div class="font-display font-bold text-xs">Typography</div>
-                <div class="text-[10px] text-neutral-300">3 Design studios</div>
-              </div>
-            </div>
-            <span class="circle-arrow-btn">&rarr;</span>
-          </div>
-        </a>
-
-        <a href="/photography" class="artify-card overflow-hidden relative aspect-[4/4.6] group">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-coastal.jpg" alt="Shutter Strokes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-            <div class="flex items-center gap-2.5">
-              <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/hero-main.jpg" alt="" class="w-7 h-7 rounded-full object-cover border border-white/60" />
-              <div>
-                <div class="font-display font-bold text-xs">Shutter Strokes</div>
-                <div class="text-[10px] text-neutral-300">12 Kerala works</div>
-              </div>
-            </div>
-            <span class="circle-arrow-btn">&rarr;</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. TRENDING COLLECTIONS (Acid-Lime Photo Card + Orbit Ring + Center Copy + 4 Pill Rows) -->
-  <section class="max-w-6xl mx-auto px-5 py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-      <!-- Left Bright Lime Card with Duotone Photo & Orbit Ring -->
-      <div class="lg:col-span-5">
-        <div class="rounded-[26px] bg-[#C8F34A] relative overflow-hidden aspect-[4/3.2] flex items-center justify-center p-6">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="Studio showcase" class="w-full h-full object-cover rounded-2xl grayscale contrast-125 mix-blend-multiply opacity-85" />
-          <svg viewBox="0 0 360 280" class="absolute inset-0 w-full h-full pointer-events-none" fill="none">
-            <ellipse cx="180" cy="140" rx="165" ry="72" transform="rotate(-14 180 140)" stroke="#111211" stroke-width="1" />
-            <path d="M292 64 l5 2 l2 5 l2 -5 l5 -2 l-5 -2 l-2 -5 l-2 5 z" fill="#111211" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Middle Copy -->
-      <div class="lg:col-span-3">
-        <div class="eyebrow">Explore Portfolio</div>
-        <h2 class="mt-2 font-display font-bold text-2xl text-[#111211] leading-snug">
-          Explore popular builds
-        </h2>
-        <p class="mt-3 text-xs text-[#6B6D68] leading-relaxed">
-          From offline-first Kotlin tools to coastal Kerala photography.
-        </p>
-        <div class="mt-5">
-          <a href="/apps" class="btn-pill-outline">
-            <span>Browse apps</span>
-            <span class="arrow-circle">&rarr;</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Right 4 Rounded-Full Pill Rows -->
-      <div class="lg:col-span-4 space-y-2.5">
-        <a href="/apps" class="category-pill-row">
-          <div class="flex items-center gap-3">
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="" class="w-10 h-10 rounded-full object-cover" />
-            <div>
-              <div class="font-display font-bold text-xs">Photo &amp; AI</div>
-              <div class="text-[11px] text-[#6B6D68]">5 Android apps</div>
-            </div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </a>
-        <a href="/apps" class="category-pill-row">
-          <div class="flex items-center gap-3">
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-streets.jpg" alt="" class="w-10 h-10 rounded-full object-cover" />
-            <div>
-              <div class="font-display font-bold text-xs">Typography</div>
-              <div class="text-[11px] text-[#6B6D68]">3 Design studios</div>
-            </div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </a>
-        <a href="/apps" class="category-pill-row">
-          <div class="flex items-center gap-3">
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="" class="w-10 h-10 rounded-full object-cover" />
-            <div>
-              <div class="font-display font-bold text-xs">Utilities</div>
-              <div class="text-[11px] text-[#6B6D68]">4 Offline tools</div>
-            </div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </a>
-        <a href="/photography" class="category-pill-row">
-          <div class="flex items-center gap-3">
-            <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-coastal.jpg" alt="" class="w-10 h-10 rounded-full object-cover" />
-            <div>
-              <div class="font-display font-bold text-xs">Kerala Frames</div>
-              <div class="text-[11px] text-[#6B6D68]">12 IG posts</div>
-            </div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. DARK COMMUNITY BANNER (With Right Glowing Visual + Orbit Ring) -->
-  <section class="max-w-6xl mx-auto px-5 py-6">
-    <div class="dark-banner overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
-      <div class="md:col-span-7 p-8 sm:p-11">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl leading-snug">
-          Be part of<br /><span class="text-[#C8F34A]">DarkMode &amp; Shutter</span>
-        </h2>
-        <p class="mt-2.5 text-xs sm:text-sm text-neutral-400 max-w-md">
-          12 Kotlin &amp; Compose repositories compiled via GitHub Actions, paired with daily frames from Kerala.
-        </p>
-        <div class="mt-6">
-          <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="btn-pill-light">
-            <span>Open GitHub</span>
-            <span class="arrow-circle">&rarr;</span>
-          </a>
-        </div>
-      </div>
-      <div class="md:col-span-5 relative h-52 md:h-64 overflow-hidden">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-2.jpg" alt="Coastal ship" class="w-full h-full object-cover opacity-80" />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#141513] via-transparent to-transparent"></div>
-        <div class="absolute -bottom-8 -right-8 w-40 h-40 rounded-full bg-[#C8F34A]/30 blur-2xl"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. HOT RIGHT NOW (4-Column Square Gallery Grid) -->
-  <section class="max-w-6xl mx-auto px-5 py-10">
-    <div class="flex items-end justify-between mb-6">
+    </section>
+    <section class="wrap band home-gallery" aria-labelledby="picks">
+      <div class="section-title"><h2 id="picks">Selected <em>frames</em></h2><a class="more" href="/photography"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.3" cy="8.3" r="1.6"/><path d="m3 17 5-4 3 2 5-5 5 4"/></svg> View gallery</a></div>
+      <div class="photos" id="highlights"></div>
+    </section>
+    <section class="wrap band" aria-labelledby="built">
+      <div class="section-title"><h2 id="built">Android <em>apps</em></h2><a class="more" href="/apps"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg> All apps</a></div>
+      <div class="cards" id="featured-apps"></div>
+    </section>
+    <section class="wrap band about" id="about">
+      <div class="about-img"><img loading="lazy" src="/images/photo-cover.jpg" width="1080" height="1350" alt="A sequence of nine photographs of a changing pink sky"></div>
       <div>
-        <div class="eyebrow">Trending Works</div>
-        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Hot right now</h2>
+        <p class="eyebrow">About me</p>
+        <h2>Behind the <em>work</em></h2>
+        <p>I’m Sandeep, a photographer and Android developer based in Kerala. Most of my photographs start with a phone and a quiet moment. Sometimes it’s a patch of light on a wall, sometimes the wait between trains.</p>
+        <p>I share those frames as Shutter Strokes, often with Malayalam lettering. At DarkMode Studio, I build the tools I want to use myself, from picking a still out of a video to laying type over a photograph.</p>
+        <a href="https://www.instagram.com/canvasandcapture__/" class="more" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg> @canvasandcapture__</a>
       </div>
-      <a href="/photography" class="text-xs font-semibold text-[#111211] hover:underline">See all works &rarr;</a>
-    </div>
-
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="/photography" class="group">
-        <div class="artify-card overflow-hidden aspect-square relative">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/best-1.jpg" alt="It is December again" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-[11px] text-[#111211]">&hearts;</span>
+    </section>
+  </main>
+  <footer id="connect">
+    <div class="wrap">
+      <div class="contact">
+        <div><h2>Get in <em>touch.</em></h2><p>For a photo, a project or a question, send me a message on Instagram.</p></div>
+        <div class="buttons">
+          <a class="btn lime" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg> Instagram</a>
+          <a class="btn" href="https://github.com/darkmode-studio" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-2.5c-3.3 1-4.5-1-5.2-2.2M16 21v-3.6c0-1-.3-1.9-.9-2.4 3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.6c.2-1 .2-2-.4-3.2-1.5 0-2.9.8-3.8 1.5a13 13 0 0 0-7 0C7.6 3 6.2 2.2 4.7 2.2c-.6 1.2-.6 2.2-.4 3.2A5 5 0 0 0 2.9 9c0 4.5 3 5.7 6 6-.6.5-.9 1.4-.9 2.4V21"/></svg> GitHub</a>
         </div>
-        <div class="mt-2.5 flex items-center gap-2.5 px-1">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/hero-main.jpg" alt="" class="w-7 h-7 rounded-full object-cover" />
-          <div>
-            <div class="font-display font-bold text-xs text-[#111211]">Old Walls & Sky</div>
-            <div class="text-[11px] text-[#6B6D68]">32 likes</div>
-          </div>
-        </div>
-      </a>
-
-      <a href="/photography" class="group">
-        <div class="artify-card overflow-hidden aspect-square relative">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="Udupi Reflections" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-[11px] text-[#111211]">&hearts;</span>
-        </div>
-        <div class="mt-2.5 flex items-center gap-2.5 px-1">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="" class="w-7 h-7 rounded-full object-cover" />
-          <div>
-            <div class="font-display font-bold text-xs text-[#111211]">Damp Leaves</div>
-            <div class="text-[11px] text-[#6B6D68]">19 likes</div>
-          </div>
-        </div>
-      </a>
-
-      <a href="/apps" class="group">
-        <div class="artify-card overflow-hidden aspect-square relative">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="Station Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#C8F34A] flex items-center justify-center text-[11px] text-[#111211] font-bold">&rarr;</span>
-        </div>
-        <div class="mt-2.5 flex items-center gap-2.5 px-1">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="" class="w-7 h-7 rounded-full object-cover" />
-          <div>
-            <div class="font-display font-bold text-xs text-[#111211]">FrameDial &amp; AI</div>
-            <div class="text-[11px] text-[#6B6D68]">Kotlin &amp; Compose</div>
-          </div>
-        </div>
-      </a>
-
-      <a href="/photography" class="group">
-        <div class="artify-card overflow-hidden aspect-square relative">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="After the Rain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-[11px] text-[#111211]">&hearts;</span>
-        </div>
-        <div class="mt-2.5 flex items-center gap-2.5 px-1">
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="" class="w-7 h-7 rounded-full object-cover" />
-          <div>
-            <div class="font-display font-bold text-xs text-[#111211]">After the Rain</div>
-            <div class="text-[11px] text-[#6B6D68]">@canvasandcapture__</div>
-          </div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="connect" class="bg-[#141513] text-white mt-14">
-    <div class="max-w-6xl mx-auto px-5 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div>
-        <div class="inline-flex items-center gap-2 font-display font-bold text-base">
-          <span class="text-[#C8F34A]">&#10022;</span>
-          <span>Canvas &amp; Capture</span>
-        </div>
-        <p class="mt-2 text-xs text-neutral-400 max-w-sm">Offline-first Android engineering at DarkMode Studio &amp; daily Kerala photography on @canvasandcapture__.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-6 text-xs text-neutral-300">
-        <a href="/" class="hover:text-[#C8F34A] transition-colors">Explore</a>
-        <a href="/apps" class="hover:text-[#C8F34A] transition-colors">Applications</a>
-        <a href="/photography" class="hover:text-[#C8F34A] transition-colors">Photography</a>
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">GitHub</a>
-        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">Instagram</a>
-      </div>
-    </div>
-    <div class="border-t border-white/10 py-4 px-5 text-center text-[11px] text-neutral-500">
-      &copy; 2026 Canvas &amp; Capture &middot; Kerala, India
+      <div class="base"><span>© 2026 Sandeep · Canvas &amp; Capture</span><a href="#top">Back to top</a></div>
     </div>
   </footer>
-  <script>
-    const mb = document.getElementById('menuBtn'), md = document.getElementById('mobileDrawer');
-    if (mb && md) mb.addEventListener('click', () => md.classList.toggle('hidden'));
-  </script>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <button type="button" class="icon dismiss" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button>
+    <div class="details"></div>
+    <div class="turn">
+      <button class="icon prev" aria-label="Previous photograph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="icon next" aria-label="Next photograph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>

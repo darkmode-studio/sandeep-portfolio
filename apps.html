@@ -1,202 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Applications — DarkMode Studio | Canvas & Capture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android apps · DarkMode Studio by Sandeep</title>
+  <meta name="description" content="Explore 12 Android apps by Sandeep for photography, video, Malayalam typography and everyday tasks.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:title" content="Android apps · DarkMode Studio by Sandeep">
+  <meta property="og:description" content="Explore 12 Android apps by Sandeep for photography, video, Malayalam typography and everyday tasks.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://canvasandcapture.vercel.app/images/photo-cover.jpg">
+  <link rel="canonical" href="https://canvasandcapture.vercel.app/apps">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/portfolio.js"></script>
 </head>
-<body>
-  <header class="sticky top-0 z-40 bg-[#F5F4F0]/90 backdrop-blur-md border-b border-[#E2E1DC]">
-    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
-      <a href="/" class="inline-flex items-center gap-2 font-display font-bold text-base text-[#111211]">
-        <span class="w-6 h-6 rounded-full bg-[#111211] text-[#C8F34A] inline-flex items-center justify-center text-xs">&#10022;</span>
-        <span>Canvas &amp; Capture</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium">
-        <a href="/" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Overview</a>
-        <a href="/apps" class="text-[#111211] font-semibold">Applications</a>
-        <a href="/photography" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Photography</a>
-        <a href="/#connect" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Connect</a>
+<body data-page="apps">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">Canvas &amp; Capture</a>
+      <nav id="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/photography">Photography</a>
+        <a href="/apps" aria-current="page">Apps</a>
+        <a href="/#about">About</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#111211] text-white text-xs font-semibold hover:bg-[#252724] transition-colors">
-          GitHub
-        </a>
-        <button id="menuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-10 h-10 rounded-full border border-[#D4D4CE] bg-white flex items-center justify-center text-[#111211]">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+      <div class="actions">
+        <a class="btn social" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener" aria-label="Instagram, @canvasandcapture__"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg><span>Instagram</span></a>
+        <button class="icon menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button>
       </div>
-    </div>
-    <div id="mobileDrawer" class="hidden md:hidden border-t border-[#E2E1DC] bg-[#F5F4F0] px-5 py-4 space-y-2.5 text-xs font-medium">
-      <a href="/" class="block py-1 text-[#111211]">Overview</a>
-      <a href="/apps" class="block py-1 text-[#111211]">Applications (12)</a>
-      <a href="/photography" class="block py-1 text-[#111211]">Photography (@canvasandcapture__)</a>
-      <a href="/#connect" class="block py-1 text-[#111211]">Connect</a>
     </div>
   </header>
-
-  <!-- Hero Banner -->
-  <section class="max-w-6xl mx-auto px-5 pt-10 pb-8">
-    <div class="dark-banner p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-8">
-        <span class="eyebrow text-[#C8F34A]">DarkMode Studio &middot; 12 Repositories</span>
-        <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl leading-tight">
-          Offline-first <span class="text-[#C8F34A]">Android builds</span>
-        </h1>
-        <p class="mt-4 text-xs sm:text-sm text-neutral-300 max-w-xl leading-relaxed">
-          Built with Kotlin, Jetpack Compose, NCNN Vulkan, ONNX, and Media3 — tuned for Snapdragon 4 Gen 1 and compiled via GitHub Actions.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#catalog" class="btn-pill-light">
-            <span>Browse 12 apps</span>
-            <span class="arrow-circle">&rarr;</span>
-          </a>
+  <main class="wrap collection" id="main">
+    <div class="page-intro">
+      <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg> DarkMode Studio</p>
+      <h1>Android <em>apps</em></h1>
+      <p class="lede">Tools I build for editing photos, designing with Malayalam type and getting everyday tasks done on Android.</p>
+    </div>
+    <section id="catalog" aria-label="Android app catalogue">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter applications">
+        <button type="button" data-filter="all" aria-pressed="true">All apps</button>
+        <button type="button" data-filter="photo" aria-pressed="false">Photo &amp; AI</button>
+        <button type="button" data-filter="type" aria-pressed="false">Typography</button>
+        <button type="button" data-filter="tools" aria-pressed="false">Utilities</button>
+        </div>
+        <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search apps and tools" placeholder="Search apps and tools" autocomplete="off"></label>
+      </div>
+      <p role="status" class="sr-only" id="results"></p>
+      <div class="cards" id="apps"></div>
+      <div id="empty" hidden><p>No apps match this search.</p><button class="btn" type="button">Clear filters</button></div>
+      <noscript><p>See the public apps on <a href="https://github.com/darkmode-studio">GitHub</a>.</p></noscript>
+    </section>
+  </main>
+  <footer id="connect">
+    <div class="wrap">
+      <div class="contact">
+        <div><h2>Get in <em>touch.</em></h2><p>For a photo, a project or a question, send me a message on Instagram.</p></div>
+        <div class="buttons">
+          <a class="btn lime" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg> Instagram</a>
+          <a class="btn" href="https://github.com/darkmode-studio" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-2.5c-3.3 1-4.5-1-5.2-2.2M16 21v-3.6c0-1-.3-1.9-.9-2.4 3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.6c.2-1 .2-2-.4-3.2-1.5 0-2.9.8-3.8 1.5a13 13 0 0 0-7 0C7.6 3 6.2 2.2 4.7 2.2c-.6 1.2-.6 2.2-.4 3.2A5 5 0 0 0 2.9 9c0 4.5 3 5.7 6 6-.6.5-.9 1.4-.9 2.4V21"/></svg> GitHub</a>
         </div>
       </div>
-      <div class="md:col-span-4 grid grid-cols-2 gap-3 text-center">
-        <div class="rounded-2xl bg-white/10 p-5">
-          <div class="font-display font-bold text-2xl text-[#C8F34A]">12</div>
-          <div class="text-[11px] text-neutral-300 mt-1">Total Apps</div>
-        </div>
-        <div class="rounded-2xl bg-white/10 p-5">
-          <div class="font-display font-bold text-2xl text-white">CI/CD</div>
-          <div class="text-[11px] text-neutral-300 mt-1">arm64-v8a APKs</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Catalog Grid ("Hot right now" card style) -->
-  <section id="catalog" class="max-w-6xl mx-auto px-5 py-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-      <div>
-        <div class="eyebrow">Application Archive</div>
-        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">All builds</h2>
-      </div>
-      <input id="appSearchInput" type="search" placeholder="Search apps, Kotlin, AI..." class="px-5 py-2.5 rounded-full border border-[#D4D4CE] bg-white text-xs focus:outline-none focus:border-[#111211] min-w-[230px]" />
-    </div>
-
-    <div class="flex flex-wrap gap-2 mb-8">
-      <button type="button" data-cat="all" class="app-cat-btn filter-chip active">All (12)</button>
-      <button type="button" data-cat="photo-ai" class="app-cat-btn filter-chip">Photo &amp; AI (5)</button>
-      <button type="button" data-cat="typo-design" class="app-cat-btn filter-chip">Typography (3)</button>
-      <button type="button" data-cat="utilities" class="app-cat-btn filter-chip">Utilities (4)</button>
-    </div>
-
-    <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    <div id="appsEmpty" class="hidden py-12 text-center text-xs text-[#6B6D68]">No matching applications found.</div>
-  </section>
-
-  <!-- Modal -->
-  <div id="appModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-[26px] border border-[#E2E1DC] max-w-lg w-full p-7 sm:p-8 relative">
-      <button id="closeModalBtn" type="button" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F5F4F0] hover:bg-[#C8F34A] flex items-center justify-center text-[#111211]">&times;</button>
-      <div id="modalMeta" class="eyebrow"></div>
-      <h3 id="modalTitle" class="mt-2 font-display font-bold text-2xl text-[#111211]"></h3>
-      <p id="modalDesc" class="mt-2.5 text-xs sm:text-sm text-[#6B6D68] leading-relaxed"></p>
-      <ul id="modalHighlights" class="mt-4 space-y-2 text-xs text-[#111211] border-t border-[#E2E1DC] pt-4"></ul>
-      <div id="modalTags" class="mt-4 flex flex-wrap gap-1.5"></div>
-      <div class="mt-6">
-        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill-dark">
-          <span>Open repository</span>
-          <span class="arrow-circle">&rarr;</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <footer id="connect" class="bg-[#141513] text-white mt-16">
-    <div class="max-w-6xl mx-auto px-5 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div>
-        <div class="inline-flex items-center gap-2 font-display font-bold text-base">
-          <span class="w-6 h-6 rounded-full bg-[#C8F34A] text-[#111211] inline-flex items-center justify-center text-xs">&#10022;</span>
-          <span>Canvas &amp; Capture</span>
-        </div>
-        <p class="mt-2 text-xs text-neutral-400 max-w-sm">Offline-first Android engineering at DarkMode Studio &amp; daily Kerala photography on @canvasandcapture__.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-6 text-xs text-neutral-300">
-        <a href="/" class="hover:text-[#C8F34A] transition-colors">Overview</a>
-        <a href="/apps" class="hover:text-[#C8F34A] transition-colors">Applications</a>
-        <a href="/photography" class="hover:text-[#C8F34A] transition-colors">Photography</a>
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">GitHub</a>
-        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">Instagram</a>
-      </div>
-    </div>
-    <div class="border-t border-white/10 py-4 px-5 text-center text-[11px] text-neutral-500">
-      &copy; 2026 Canvas &amp; Capture &middot; Kerala, India
+      <div class="base"><span>© 2026 Sandeep · Canvas &amp; Capture</span><a href="#top">Back to top</a></div>
     </div>
   </footer>
-  <script>
-    const mb = document.getElementById('menuBtn'), md = document.getElementById('mobileDrawer');
-    if (mb && md) mb.addEventListener('click', () => md.classList.toggle('hidden'));
-  </script>
-
-  <script>
-    const APPS = [
-      { id: 'framedial', name: 'FrameDial', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-05', isPrivate: false, url: 'https://github.com/darkmode-studio/FrameDial', description: 'Offline Kotlin & Jetpack Compose video frame grabber with auto blur-free detection and haptic rotary dial.', highlights: ['Dual SECONDS + FRAMES haptic rotary dials with Media3 FrameExtractor', 'Stillness Pause detection (±1s pinpoint) & Pin-to-Queue batch export', 'Preserves source MP4 EXIF DATE_TAKEN and 1-tap Upscale handoff to Sharp Studio'], tags: ['Kotlin', 'Jetpack Compose', 'Media3', 'EXIF'] },
-      { id: 'kitbox', name: 'KitBox', category: 'utilities', language: 'Kotlin', pushedAt: '2026-12-08', isPrivate: false, url: 'https://github.com/darkmode-studio/KitBox', description: 'Offline-first Android utility suite (PDF, Image, Data/Dev, Everyday Utilities + Anime.js Studio) built with Kotlin & Jetpack Compose.', highlights: ['Native PDF Studio (merge, split, compress, images-to-PDF) & Image Lab', 'Offline Anime.js Studio for kinetic text, SVG path draw, and animated CSV charts', 'Built-in OpenAI-compatible AI Command Router (Groq, OpenRouter, Gemini presets)'], tags: ['Kotlin', 'Compose', 'Anime.js', 'AI Router'] },
-      { id: 'upscalestudio', name: 'UpscaleStudio (Sharp Studio)', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-05', isPrivate: true, url: 'https://github.com/darkmode-studio/UpscaleStudio', description: 'Offline Android image upscaler powered by Real-ESRGAN and ncnn Vulkan with an on-device AI controller.', highlights: ['Dynamic 1x-4x native engine with Vulkan PipelineCache & Smart Output Cap (2K/4K/Full)', 'Neo-Tactile Ceramic Light / Neo-Dark Glass UI with machined rotary dial', 'Integrated llama.cpp GGUF controller to tune enhancement sliders via JSON'], tags: ['Kotlin', 'NCNN Vulkan', 'Real-ESRGAN', 'llama.cpp'] },
-      { id: 'typostudio', name: 'TypoStudio', category: 'typo-design', language: 'Kotlin', pushedAt: '2026-12-09', isPrivate: true, url: 'https://github.com/darkmode-studio/TypoStudio', description: 'Native offline-first Android typography and subject cutout studio with Malayalam support.', highlights: ['Tactile Soft-3D Ceramic UI with custom chips, tick sliders, and segmented controls', 'SubjectLifter tap-to-select & guided-filter cutout brushes plus Bezier pen vector layer', 'Curved text, Malayalam/English presets, and batch .ttf/.otf font import'], tags: ['Kotlin', 'Compose', 'Malayalam', 'Cutout'] },
-      { id: 'sandlens', name: 'SandLens', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-12-09', isPrivate: false, url: 'https://github.com/darkmode-studio/SandLens', description: 'Next-gen media discovery & 1-tap share app with Warm Sand tactile UI and Vercel edge proxy.', highlights: ['Warm Sand tactile Material 3 interface built for rapid visual browsing', 'Vercel edge proxy backend for fast, reliable media discovery', '1-tap share sheet integration for seamless mobile workflows'], tags: ['Kotlin', 'Warm Sand UI', 'Vercel Edge'] },
-      { id: 'mediadrop', name: 'MediaDrop', category: 'utilities', language: 'Dart', pushedAt: '2026-12-08', isPrivate: false, url: 'https://github.com/darkmode-studio/MediaDrop', description: 'Flutter on-device social media downloader powered by yt-dlp (youtubedl-android) with Fluent/Material 3 UI and local SQLite history.', highlights: ['Kotlin MethodChannel/EventChannel bridge to yt-dlp + FFmpeg on-device', 'MediaStore export to Downloads/MediaDrop with local SQLite history', 'Share Sheet intent support, clipboard auto-paste, and in-app yt-dlp updater'], tags: ['Flutter', 'Dart', 'yt-dlp', 'SQLite'] },
-      { id: 'pixhunt', name: 'PixHunt', category: 'photo-ai', language: 'HTML / Kotlin', pushedAt: '2026-12-09', isPrivate: true, url: 'https://github.com/darkmode-studio/PixHunt', description: 'Multi-provider Android image search & extraction studio with Cyber-Obsidian UI and provider health diagnostics.', highlights: ['Multi-strategy search across Google, DuckDuckGo, Yandex, Qwant, and Imgur', 'ProviderHealth diagnostics and configurable SearchPolicy', 'Automated GitHub Actions CI Debug/Release APK builds'], tags: ['Kotlin', 'Image Search', 'CI/CD'] },
-      { id: 'albumdrop', name: 'AlbumDrop', category: 'utilities', language: 'Kotlin', pushedAt: '2026-12-08', isPrivate: true, url: 'https://github.com/darkmode-studio/AlbumDrop', description: 'Standalone Android gallery downloader with controlled deep extraction and offline-first downloads.', highlights: ['Controlled deep album extraction for batch media saving', 'Offline-first local download queue and gallery organization', 'Native Kotlin Android build'], tags: ['Kotlin', 'Gallery', 'Offline-First'] },
-      { id: 'typeframestudio', name: 'TypeFrameStudio', category: 'typo-design', language: 'JavaScript', pushedAt: '2026-11-30', isPrivate: true, url: 'https://github.com/darkmode-studio/TypeFrameStudio', description: 'TypeFrame Studio: Malayalam/English photo typography + lettering studio for Android.', highlights: ['Offline-first WebView + HarfBuzz Malayalam & English lettering engine', 'Quiet Professional Studio theme with 5-mode workspace & dedicated Layers panel', 'Blank Canvas mode, gesture controls, and transparent PNG overlay export'], tags: ['JavaScript', 'HarfBuzz', 'Malayalam', 'Layers'] },
-      { id: 'subjectlift', name: 'SubjectLift', category: 'photo-ai', language: 'Kotlin', pushedAt: '2026-11-25', isPrivate: true, url: 'https://github.com/darkmode-studio/SubjectLift', description: 'Offline subject & text cutout studio for Android combining ML Kit, MODNet ONNX, and U2-NetP.', highlights: ['Auto, Portrait, Object, and Text cutout modes with CIE Lab ColorKey', 'Hair Brush / Fine Hair alpha matting with edge-aware refinement', 'Non-destructive MaskHistory, ProjectStore, and sequential batch processing'], tags: ['Kotlin', 'ONNX', 'ML Kit', 'Alpha Matting'] },
-      { id: 'scrollgrid', name: 'ScrollGrid Studio', category: 'typo-design', language: 'Kotlin', pushedAt: '2026-11-25', isPrivate: false, url: 'https://github.com/darkmode-studio/scrollgrid-studio', description: 'Full-featured Android photo/video collage, seamless carousel, and typography studio with automated APK builds.', highlights: ['Seamless Instagram carousels, freestyle layouts, and vertical/horizontal stitching', 'Built-in drawing tools, layer management, and quick-crop controls', 'Malayalam & English typography overlays with all tools unlocked'], tags: ['Kotlin', 'Compose', 'Carousels', 'Collage'] },
-      { id: 'clipsmith', name: 'ClipSmith', category: 'utilities', language: 'Kotlin', pushedAt: '2026-11-11', isPrivate: true, url: 'https://github.com/darkmode-studio/ClipSmith', description: 'Offline Kotlin & Jetpack Compose video clip slicer tuned for Snapdragon 4 Gen 1 hardware encoding.', highlights: ['Slices up to 5 clips from local videos using clipboard timestamps', 'Exports directly to 9:16, 1:1, or 16:9 aspect ratios via Media3 Transformer', 'Sequential WorkManager chaining for thermal-safe mobile processing'], tags: ['Kotlin', 'Media3', 'WorkManager', 'Reels'] }
-    ];
-    let appCat = 'all', appQuery = '';
-    function renderApps() {
-      const grid = document.getElementById('appsGrid');
-      const empty = document.getElementById('appsEmpty');
-      const q = appQuery.trim().toLowerCase();
-      const list = APPS.filter(a => (appCat === 'all' || a.category === appCat) && (!q || a.name.toLowerCase().includes(q) || a.description.toLowerCase().includes(q) || a.language.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q))));
-      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
-      empty.classList.add('hidden');
-      grid.innerHTML = list.map(a => `
-        <button type="button" data-app-id="${a.id}" class="app-card artify-card text-left p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-semibold">
-              <span class="text-[#6B6D68]">${a.language}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] ${a.isPrivate ? 'bg-[#F5F4F0] text-[#6B6D68]' : 'bg-[#C8F34A] text-[#111211]'}">${a.isPrivate ? 'Private' : 'Public'}</span>
-            </div>
-            <h3 class="mt-3 font-display font-bold text-lg text-[#111211]">${a.name}</h3>
-            <p class="mt-2 text-xs text-[#6B6D68] leading-relaxed">${a.description}</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-[#E2E1DC] flex items-center justify-between text-[11px] text-[#6B6D68]">
-            <span>${a.pushedAt}</span>
-            <span class="circle-arrow-btn">&rarr;</span>
-          </div>
-        </button>
-      `).join('');
-      document.querySelectorAll('.app-card').forEach(el => el.addEventListener('click', () => openModal(el.dataset.appId)));
-    }
-    function openModal(id) {
-      const a = APPS.find(x => x.id === id);
-      if (!a) return;
-      document.getElementById('modalMeta').textContent = `${a.language} · ${a.isPrivate ? 'Private' : 'Public'} · ${a.pushedAt}`;
-      document.getElementById('modalTitle').textContent = a.name;
-      document.getElementById('modalDesc').textContent = a.description;
-      document.getElementById('modalHighlights').innerHTML = a.highlights.map(h => `<li class="flex gap-2"><span class="text-[#111211] font-bold">&bull;</span><span>${h}</span></li>`).join('');
-      document.getElementById('modalTags').innerHTML = a.tags.map(t => `<span class="px-3 py-1 rounded-full bg-[#F5F4F0] text-[10px] font-semibold text-[#111211]">${t}</span>`).join('');
-      document.getElementById('modalLink').href = a.url;
-      document.getElementById('appModal').classList.remove('hidden');
-    }
-    document.querySelectorAll('.app-cat-btn').forEach(btn => btn.addEventListener('click', () => {
-      appCat = btn.dataset.cat;
-      document.querySelectorAll('.app-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === appCat));
-      renderApps();
-    }));
-    document.getElementById('appSearchInput').addEventListener('input', e => { appQuery = e.target.value; renderApps(); });
-    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('appModal').classList.add('hidden'));
-    document.getElementById('appModal').addEventListener('click', e => { if (e.target.id === 'appModal') document.getElementById('appModal').classList.add('hidden'); });
-    renderApps();
-  </script>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <button type="button" class="icon dismiss" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button>
+    <div class="details"></div>
+    <div class="turn">
+      <button class="icon prev" aria-label="Previous photograph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="icon next" aria-label="Next photograph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>

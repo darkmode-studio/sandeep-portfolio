@@ -1,532 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photography — @canvasandcapture__ | Canvas & Capture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="/styles.css" />
-
-  <style>
-    .orbital-stage {
-      position: relative;
-      width: 100%;
-      height: 620px;
-      border-radius: 28px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #20221E 0%, #141513 72%);
-      border: 1px solid #2A2C27;
-      box-shadow: 0 24px 60px -20px rgba(17, 18, 17, 0.35);
-      user-select: none;
-      touch-action: pan-y;
-    }
-    .orbital-stage.light-stage {
-      background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #EAE9E4 75%);
-      border-color: #E2E1DC;
-      box-shadow: 0 20px 50px -20px rgba(17, 18, 17, 0.12);
-    }
-    .orbital-ring-guide {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 9999px;
-      border: 1px dashed rgba(200, 243, 74, 0.16);
-      pointer-events: none;
-    }
-    .orbital-stage.light-stage .orbital-ring-guide {
-      border-color: rgba(17, 18, 17, 0.1);
-    }
-    .orbital-card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 156px;
-      height: 118px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #1D1F1B;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-      will-change: transform, opacity;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-    .orbital-stage.light-stage .orbital-card {
-      background: #FFFFFF;
-      border-color: rgba(17, 18, 17, 0.12);
-      box-shadow: 0 16px 32px rgba(17, 18, 17, 0.12);
-    }
-    .orbital-card:hover {
-      border-color: #C8F34A;
-      box-shadow: 0 0 0 3px rgba(200, 243, 74, 0.35), 0 20px 44px rgba(0, 0, 0, 0.65);
-    }
-    .orbital-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
-    .orbital-card-badge {
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      right: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      background: rgba(17, 18, 17, 0.72);
-      backdrop-filter: blur(8px);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 600;
-      pointer-events: none;
-    }
-    @media (max-width: 640px) {
-      .orbital-stage { height: 500px; }
-      .orbital-card { width: 114px; height: 86px; border-radius: 14px; }
-    }
-    #orbitPhaseSlider { accent-color: #C8F34A; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography · Shutter Strokes by Sandeep</title>
+  <meta name="description" content="Browse photographs, Malayalam lettering and short films from Kerala and coastal South India by Sandeep.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta property="og:title" content="Photography · Shutter Strokes by Sandeep">
+  <meta property="og:description" content="Browse photographs, Malayalam lettering and short films from Kerala and coastal South India by Sandeep.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://canvasandcapture.vercel.app/images/best-2.jpg">
+  <link rel="canonical" href="https://canvasandcapture.vercel.app/photography">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/portfolio.js"></script>
 </head>
-<body>
-  <header class="sticky top-0 z-40 bg-[#F5F4F0]/90 backdrop-blur-md border-b border-[#E2E1DC]">
-    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
-      <a href="/" class="inline-flex items-center gap-2 font-display font-bold text-base text-[#111211]">
-        <span class="w-6 h-6 rounded-full bg-[#111211] text-[#C8F34A] inline-flex items-center justify-center text-xs">&#10022;</span>
-        <span>Canvas &amp; Capture</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium">
-        <a href="/" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Overview</a>
-        <a href="/apps" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Applications</a>
-        <a href="/photography" class="text-[#111211] font-semibold">Photography</a>
-        <a href="/#connect" class="text-[#6B6D68] hover:text-[#111211] transition-colors">Connect</a>
+<body data-page="photography">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">Canvas &amp; Capture</a>
+      <nav id="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/photography" aria-current="page">Photography</a>
+        <a href="/apps">Apps</a>
+        <a href="/#about">About</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#111211] text-white text-xs font-semibold hover:bg-[#252724] transition-colors">
-          GitHub
-        </a>
-        <button id="menuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-10 h-10 rounded-full border border-[#D4D4CE] bg-white flex items-center justify-center text-[#111211]">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+      <div class="actions">
+        <a class="btn social" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener" aria-label="Instagram, @canvasandcapture__"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg><span>Instagram</span></a>
+        <button class="icon menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button>
       </div>
-    </div>
-    <div id="mobileDrawer" class="hidden md:hidden border-t border-[#E2E1DC] bg-[#F5F4F0] px-5 py-4 space-y-2.5 text-xs font-medium">
-      <a href="/" class="block py-1 text-[#111211]">Overview</a>
-      <a href="/apps" class="block py-1 text-[#111211]">Applications (12)</a>
-      <a href="/photography" class="block py-1 text-[#111211]">Photography (@canvasandcapture__)</a>
-      <a href="/#connect" class="block py-1 text-[#111211]">Connect</a>
     </div>
   </header>
-
-  <!-- Split Hero with Lime Glow Circle -->
-  <section class="max-w-6xl mx-auto px-5 pt-10 pb-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-6">
-        <span class="eyebrow">Shutter Strokes &middot; @canvasandcapture__</span>
-        <h1 class="mt-3 font-display font-bold text-4xl sm:text-5xl leading-[1.06] text-[#111211]">
-          Capturing Quiet<br />Kerala Light
-        </h1>
-        <p class="mt-4 text-sm sm:text-base text-[#6B6D68] max-w-md leading-relaxed">
-          Nature, streets, and vector art across Kerala and coastal South India. New visual frame posted daily at 4 PM.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#ig-archive" class="btn-pill-dark">
-            <span>Explore gallery</span>
-            <span class="arrow-circle">&rarr;</span>
-          </a>
-          <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline">
-            <span>Follow Instagram</span>
-            <span class="arrow-circle">&rarr;</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="lg:col-span-6 relative flex justify-center">
-        <div class="relative w-full max-w-md aspect-[4/4.2] rounded-[28px] overflow-hidden border border-[#E2E1DC] bg-[#EAE9E4]">
-          <div class="absolute -bottom-8 -right-8 w-52 h-52 rounded-full bg-[#C8F34A] opacity-90"></div>
-          <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/photo-hero.jpg" alt="Kerala coastal seascape" class="relative z-10 w-full h-full object-cover" />
-          <div class="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-sm border border-[#E2E1DC] rounded-full px-4 py-2 flex items-center gap-2.5 shadow-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#C8F34A] border border-[#111211]"></span>
-            <span class="text-xs font-semibold text-[#111211]">Daily at 4 PM</span>
-          </div>
-        </div>
-      </div>
+  <main class="wrap collection" id="main">
+    <div class="page-intro">
+      <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 1.5-2h5L16 6h3.5A2.5 2.5 0 0 1 22 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-9A2.5 2.5 0 0 1 4.5 6Z"/><circle cx="12" cy="12.8" r="4"/><path d="M18.5 9h.01"/></svg> Shutter Strokes</p>
+      <h1>Photo <em>journal</em></h1>
+      <p class="lede">Street corners, changing skies and quiet moments from Kerala and coastal South India, captured on my phone.</p>
     </div>
-  </section>
-
-  <!-- 4 Category Cards (Rounded Artify Cards) -->
-  <section class="max-w-6xl mx-auto px-5 py-8">
-    <div class="flex items-end justify-between mb-6">
-      <div>
-        <div class="eyebrow">Collections</div>
-        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Explore themes</h2>
+    <section id="ig-archive" aria-label="Photography gallery">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter photographs">
+        <button type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button type="button" data-filter="Nature" aria-pressed="false">Nature</button>
+        <button type="button" data-filter="Streets" aria-pressed="false">Streets</button>
+        <button type="button" data-filter="Reels" aria-pressed="false">Reels</button>
+        <button type="button" data-filter="Carousel" aria-pressed="false">Carousels</button>
+        </div>
+        <label class="sort"><select aria-label="Sort gallery"><option value="curated">Curated order</option><option value="recent">Newest posts</option><option value="likes">Most liked posts</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></label>
       </div>
-      <a href="#ig-archive" class="text-xs font-semibold text-[#111211] hover:underline">See all posts &rarr;</a>
-    </div>
-
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-nature.jpg" alt="Nature" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
-        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-          <div>
-            <div class="font-display font-bold text-sm">Nature</div>
-            <div class="text-[11px] text-neutral-300">Reflections</div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </div>
-      </a>
-      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-streets.jpg" alt="Streets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
-        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-          <div>
-            <div class="font-display font-bold text-sm">Streets</div>
-            <div class="text-[11px] text-neutral-300">Stations &amp; Light</div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </div>
-      </a>
-      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-coastal.jpg" alt="Coastal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
-        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-          <div>
-            <div class="font-display font-bold text-sm">Coastal</div>
-            <div class="text-[11px] text-neutral-300">Seascapes</div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </div>
-      </a>
-      <a href="#ig-archive" class="artify-card overflow-hidden relative aspect-[3/4] group">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/cat-vector.jpg" alt="Architecture &amp; Lines" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
-        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
-          <div>
-            <div class="font-display font-bold text-sm">Lines &amp; Type</div>
-            <div class="text-[11px] text-neutral-300">Vector Art</div>
-          </div>
-          <span class="circle-arrow-btn">&rarr;</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Dark Banner: About & Everyday Kerala -->
-  <section class="max-w-6xl mx-auto px-5 py-6">
-    <div class="dark-banner p-8 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-5 grid grid-cols-2 gap-3">
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-1.jpg" alt="Everyday Kerala" class="rounded-2xl aspect-[4/4.5] object-cover w-full" />
-        <img src="https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/about-2.jpg" alt="Ship on grey water" class="rounded-2xl aspect-[4/4.5] object-cover w-full mt-5" />
-      </div>
-      <div class="md:col-span-7 md:pl-4">
-        <span class="eyebrow text-[#C8F34A]">Behind the lens</span>
-        <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl">
-          Unhurried frames from <span class="text-[#C8F34A]">Kerala &amp; South India</span>
-        </h2>
-        <p class="mt-3 text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-lg">
-          I pair mobile photography with custom Malayalam lettering overlays and short Reels—documenting quiet sunrises, railway crossings, and evening skies.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-6 text-xs">
-          <div><span class="font-display font-bold text-lg text-[#C8F34A]">153K+</span><span class="block text-neutral-400">Peak Reel Likes</span></div>
-          <div><span class="font-display font-bold text-lg text-white">4 PM</span><span class="block text-neutral-400">Daily Post</span></div>
-          <div><span class="font-display font-bold text-lg text-white">Kerala</span><span class="block text-neutral-400">Home Base</span></div>
+      <p role="status" class="sr-only" id="results"></p>
+      <div class="photos" id="gallery"></div>
+      <noscript><p>Explore the collection on <a href="https://www.instagram.com/canvasandcapture__/">Instagram</a>.</p></noscript>
+    </section>
+  </main>
+  <footer id="connect">
+    <div class="wrap">
+      <div class="contact">
+        <div><h2>Get in <em>touch.</em></h2><p>For a photo, a project or a question, send me a message on Instagram.</p></div>
+        <div class="buttons">
+          <a class="btn lime" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.6" r="1.2" stroke="none" fill="currentColor"/></svg> Instagram</a>
+          <a class="btn" href="https://github.com/darkmode-studio" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-2.5c-3.3 1-4.5-1-5.2-2.2M16 21v-3.6c0-1-.3-1.9-.9-2.4 3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.6c.2-1 .2-2-.4-3.2-1.5 0-2.9.8-3.8 1.5a13 13 0 0 0-7 0C7.6 3 6.2 2.2 4.7 2.2c-.6 1.2-.6 2.2-.4 3.2A5 5 0 0 0 2.9 9c0 4.5 3 5.7 6 6-.6.5-.9 1.4-.9 2.4V21"/></svg> GitHub</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Instagram Archive (Scroll-Driven Orbital Archive + Classic Grid Toggle) -->
-  <section id="ig-archive" class="max-w-6xl mx-auto px-5 py-10">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-      <div>
-        <div class="eyebrow">Instagram Feed &middot; Scroll-Driven Orbital Archive</div>
-        <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#111211]">Recent works in orbit</h2>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" data-ig-filter="all" class="ig-filter-btn filter-chip active">All (12)</button>
-        <button type="button" data-ig-filter="REELS" class="ig-filter-btn filter-chip">Reels (10)</button>
-        <button type="button" data-ig-filter="FEED" class="ig-filter-btn filter-chip">Carousels (2)</button>
-        <button type="button" data-ig-sort="latest" class="ig-sort-btn ml-2 text-xs font-semibold text-[#111211] underline">Latest</button>
-        <button type="button" data-ig-sort="likes" class="ig-sort-btn text-xs font-semibold text-[#6B6D68] hover:text-[#111211]">Most Liked</button>
-      </div>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-4 py-3 rounded-2xl bg-white border border-[#E2E1DC]">
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="viewToggleBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111211] text-white hover:bg-[#252724] transition">
-          View: Orbital Spiral
-        </button>
-        <button id="stageThemeBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAE9E4] text-[#111211] hover:bg-[#DFDDD6] transition">
-          Stage: Charcoal
-        </button>
-        <button id="autoOrbitBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C8F34A] text-[#111211] transition">
-          Auto-Orbit: On
-        </button>
-      </div>
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-medium text-[#6B6D68]">Orbit Phase</span>
-        <input id="orbitPhaseSlider" type="range" min="0" max="6.28" step="0.02" value="0" class="w-28 sm:w-40" />
-      </div>
-    </div>
-
-    <div id="orbitalStage" class="orbital-stage">
-      <div class="orbital-ring-guide" style="width: 340px; height: 250px;"></div>
-      <div class="orbital-ring-guide" style="width: 580px; height: 400px;"></div>
-      <div class="orbital-ring-guide" style="width: 820px; height: 530px;"></div>
-
-      <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none z-20 px-4">
-        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] bg-[#C8F34A] text-[#111211] mb-3">
-          @canvasandcapture__
-        </span>
-        <h3 id="centerTitle" class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
-          SHUTTER STROKES
-        </h3>
-        <p id="centerSub" class="mt-2 text-xs sm:text-sm text-neutral-300 max-w-xs">
-          Scroll page or drag slider to revolve &middot; Click any frame to inspect
-        </p>
-      </div>
-
-      <div id="orbitalCardsLayer" class="absolute inset-0"></div>
-    </div>
-
-    <div id="igGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-2"></div>
-  </section>
-
-  <!-- Lightbox Modal -->
-  <div id="igLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="max-w-2xl w-full bg-[#141513] text-white rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
-      <div class="bg-black flex items-center justify-center max-h-[60vh] overflow-hidden">
-        <img id="lbImg" src="" alt="" class="w-full max-h-[60vh] object-contain" />
-      </div>
-      <div class="p-6 space-y-3">
-        <div class="flex items-center justify-between text-xs text-neutral-400">
-          <span id="lbMeta" class="font-semibold text-[#C8F34A]"></span>
-          <span id="lbStats"></span>
-        </div>
-        <p id="lbCaption" class="text-sm text-neutral-100 leading-relaxed"></p>
-        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
-          <a id="lbLink" href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C8F34A] text-[#111211] text-xs font-bold hover:brightness-95 transition">
-            Open on Instagram &rarr;
-          </a>
-          <button id="lbClose" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer id="connect" class="bg-[#141513] text-white mt-16">
-    <div class="max-w-6xl mx-auto px-5 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div>
-        <div class="inline-flex items-center gap-2 font-display font-bold text-base">
-          <span class="w-6 h-6 rounded-full bg-[#C8F34A] text-[#111211] inline-flex items-center justify-center text-xs">&#10022;</span>
-          <span>Canvas &amp; Capture</span>
-        </div>
-        <p class="mt-2 text-xs text-neutral-400 max-w-sm">Offline-first Android engineering at DarkMode Studio &amp; daily Kerala photography on @canvasandcapture__.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-6 text-xs text-neutral-300">
-        <a href="/" class="hover:text-[#C8F34A] transition-colors">Overview</a>
-        <a href="/apps" class="hover:text-[#C8F34A] transition-colors">Applications</a>
-        <a href="/photography" class="hover:text-[#C8F34A] transition-colors">Photography</a>
-        <a href="https://github.com/darkmode-studio" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">GitHub</a>
-        <a href="https://www.instagram.com/canvasandcapture__/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C8F34A] transition-colors">Instagram</a>
-      </div>
-    </div>
-    <div class="border-t border-white/10 py-4 px-5 text-center text-[11px] text-neutral-500">
-      &copy; 2026 Canvas &amp; Capture &middot; Kerala, India
+      <div class="base"><span>© 2026 Sandeep · Canvas &amp; Capture</span><a href="#top">Back to top</a></div>
     </div>
   </footer>
-  <script>
-    const mb = document.getElementById('menuBtn'), md = document.getElementById('mobileDrawer');
-    if (mb && md) mb.addEventListener('click', () => md.classList.toggle('hidden'));
-  </script>
-
-  <script>
-    const IG_POSTS = [
-      { id: '18143484157724941', date: '2026-12-07', type: 'REELS', likes: 10, comments: 0, caption: 'Darkness outside, quiet lights within. A little December glow is all the night really needs.', permalink: 'https://www.instagram.com/reel/DgqIDmkPdeG/', viral: false },
-      { id: '18133129246841319', date: '2026-12-05', type: 'REELS', likes: 14, comments: 0, caption: 'December nights hit a little softer under the tree lights.', permalink: 'https://www.instagram.com/reel/DgjlJpXxrr4/', viral: false },
-      { id: '18121863239020950', date: '2026-11-30', type: 'REELS', likes: 153278, comments: 585, caption: 'It is December again.', permalink: 'https://www.instagram.com/reel/DgYDVwwM5tY/', viral: true },
-      { id: '17966997783237311', date: '2026-11-26', type: 'REELS', likes: 54, comments: 0, caption: 'Before November fades, one last quiet sunrise over the fields.', permalink: 'https://www.instagram.com/reel/DgN1IwyyFmN/', viral: false },
-      { id: '18008325281793987', date: '2026-11-22', type: 'REELS', likes: 28, comments: 0, caption: 'Tired again, and still blooming anyway.', permalink: 'https://www.instagram.com/reel/DgCt10aS2oh/', viral: false },
-      { id: '18262295629308521', date: '2026-11-21', type: 'FEED', likes: 13, comments: 0, caption: 'Madhwa Sarovara reflections and layered frames from Udupi.', permalink: 'https://www.instagram.com/p/DgAfgY7EjmD/', viral: false },
-      { id: '18117070021841195', date: '2026-11-21', type: 'REELS', likes: 71, comments: 0, caption: 'Warm shadows on old walls. Subtle, still, and unhurried.', permalink: 'https://www.instagram.com/reel/DgABUWxM6e6/', viral: false },
-      { id: '18135985564743200', date: '2026-11-19', type: 'REELS', likes: 92, comments: 0, caption: 'One sunset at a time.', permalink: 'https://www.instagram.com/reel/Df7awVDyeju/', viral: false },
-      { id: '18109634869981298', date: '2026-11-17', type: 'REELS', likes: 29, comments: 0, caption: 'Making space for the new dawn.', permalink: 'https://www.instagram.com/reel/Df1aEI3xptr/', viral: false },
-      { id: '17912729823595657', date: '2026-11-16', type: 'FEED', likes: 19, comments: 0, caption: 'The towering presence of Lord Shiva at Murudeshwar. Seeking blessings beneath the vast coastal sky.', permalink: 'https://www.instagram.com/p/DfzkX6LlE4j/', viral: false },
-      { id: '18007271718007249', date: '2026-11-12', type: 'REELS', likes: 26, comments: 1, caption: 'Quiet light, warm shadows, and a melody that stays.', permalink: 'https://www.instagram.com/reel/DfpGYCyRbR_/', viral: false },
-      { id: '17995730781058106', date: '2026-11-05', type: 'REELS', likes: 21, comments: 0, caption: "At the end of the day, it's just you and your life. Enjoy it.", permalink: 'https://www.instagram.com/reel/DfXtx0sSBow/', viral: false }
-    ];
-    let igFilter = 'all', igSort = 'latest';
-    let orbitPhase = 0, autoOrbit = true, isGridView = false, isLightStage = false, cardEls = [];
-
-    const orbitalStage = document.getElementById('orbitalStage');
-    const orbitalCardsLayer = document.getElementById('orbitalCardsLayer');
-    const igGrid = document.getElementById('igGrid');
-    const orbitPhaseSlider = document.getElementById('orbitPhaseSlider');
-    const autoOrbitBtn = document.getElementById('autoOrbitBtn');
-    const viewToggleBtn = document.getElementById('viewToggleBtn');
-    const stageThemeBtn = document.getElementById('stageThemeBtn');
-    const centerTitle = document.getElementById('centerTitle');
-    const centerSub = document.getElementById('centerSub');
-    const lb = document.getElementById('igLightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbMeta = document.getElementById('lbMeta');
-    const lbStats = document.getElementById('lbStats');
-    const lbCaption = document.getElementById('lbCaption');
-    const lbLink = document.getElementById('lbLink');
-
-    function fmtNum(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n); }
-    function imgSrc(id) { return `https://raw.githubusercontent.com/darkmode-studio/sandeep-portfolio/main/images/ig/${id}.jpg`; }
-
-    function openLightbox(p) {
-      lbImg.src = imgSrc(p.id);
-      lbImg.alt = p.caption;
-      lbMeta.textContent = (p.type === 'REELS' ? 'Reel' : 'Carousel') + ' · ' + p.date;
-      lbStats.textContent = fmtNum(p.likes) + ' likes · ' + p.comments + ' comments';
-      lbCaption.textContent = '"' + p.caption + '"';
-      lbLink.href = p.permalink;
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    document.getElementById('lbClose').addEventListener('click', () => {
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    });
-    lb.addEventListener('click', (e) => {
-      if (e.target === lb) {
-        lb.classList.add('hidden');
-        lb.classList.remove('flex');
-      }
-    });
-
-    function renderIg() {
-      let list = IG_POSTS.filter(p => igFilter === 'all' || p.type === igFilter);
-      list = [...list].sort((a, b) => igSort === 'likes' ? b.likes - a.likes : b.date.localeCompare(a.date));
-
-      orbitalCardsLayer.innerHTML = '';
-      cardEls = list.map((p) => {
-        const el = document.createElement('div');
-        el.className = 'orbital-card';
-        el.innerHTML = `
-          <img src="${imgSrc(p.id)}" alt="${p.caption.replace(/"/g, '&quot;')}" />
-          <div class="orbital-card-badge">
-            <span>${p.type === 'REELS' ? 'Reel' : 'Carousel'}</span>
-            <span>&#9829; ${fmtNum(p.likes)}</span>
-          </div>
-        `;
-        el.addEventListener('click', () => openLightbox(p));
-        orbitalCardsLayer.appendChild(el);
-        return el;
-      });
-
-      igGrid.innerHTML = list.map(p => `
-        <a href="${p.permalink}" target="_blank" rel="noopener noreferrer" class="artify-card overflow-hidden flex flex-col justify-between">
-          <div class="aspect-[4/3] bg-[#EAE9E4] overflow-hidden relative">
-            <img src="${imgSrc(p.id)}" alt="${p.caption.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover" />
-            ${p.viral ? '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#C8F34A] text-[#111211] text-[10px] font-bold">Featured</span>' : ''}
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-semibold text-[#6B6D68]">${p.type === 'REELS' ? 'Reel' : 'Carousel'} &middot; ${p.date}</div>
-              <p class="mt-2 text-xs sm:text-sm text-[#111211] leading-relaxed">"${p.caption}"</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-[#E2E1DC] flex items-center justify-between text-[11px] text-[#6B6D68]">
-              <span>${fmtNum(p.likes)} likes &middot; ${p.comments} comments</span>
-              <span class="circle-arrow-btn">&rarr;</span>
-            </div>
-          </div>
-        </a>
-      `).join('');
-    }
-
-    function renderOrbit() {
-      if (autoOrbit && !isGridView) {
-        orbitPhase += 0.0045;
-        orbitPhaseSlider.value = (orbitPhase % (Math.PI * 2)).toFixed(2);
-      }
-      if (!isGridView && cardEls.length > 0) {
-        const rect = orbitalStage.getBoundingClientRect();
-        const rx = Math.min(rect.width * 0.37, 380);
-        const ry = Math.min(rect.height * 0.35, 220);
-        const n = cardEls.length;
-        cardEls.forEach((card, i) => {
-          const angle = orbitPhase + (i / n) * Math.PI * 2;
-          const spiralArm = 0.65 + 0.36 * Math.sin(angle * 0.5 + i * 0.45);
-          const x = Math.cos(angle) * rx * spiralArm;
-          const y = Math.sin(angle) * ry * spiralArm;
-          const depth = (Math.sin(angle) + 1) * 0.5;
-          const scale = 0.72 + depth * 0.42;
-          const tilt = (Math.cos(angle) * 9).toFixed(1);
-          card.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${tilt}deg)`;
-          card.style.zIndex = Math.round(depth * 30);
-          card.style.opacity = (0.48 + depth * 0.52).toFixed(2);
-        });
-      }
-      requestAnimationFrame(renderOrbit);
-    }
-
-    document.querySelectorAll('.ig-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-      igFilter = btn.dataset.igFilter;
-      document.querySelectorAll('.ig-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.igFilter === igFilter));
-      renderIg();
-    }));
-    document.querySelectorAll('.ig-sort-btn').forEach(btn => btn.addEventListener('click', () => {
-      igSort = btn.dataset.igSort;
-      document.querySelectorAll('.ig-sort-btn').forEach(b => {
-        b.className = `ig-sort-btn text-xs font-semibold ${b.dataset.igSort === igSort ? 'text-[#111211] underline' : 'text-[#6B6D68] hover:text-[#111211]'}`;
-      });
-      renderIg();
-    }));
-
-    autoOrbitBtn.addEventListener('click', () => {
-      autoOrbit = !autoOrbit;
-      autoOrbitBtn.textContent = autoOrbit ? 'Auto-Orbit: On' : 'Auto-Orbit: Off';
-      autoOrbitBtn.className = autoOrbit
-        ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C8F34A] text-[#111211] transition'
-        : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAE9E4] text-[#111211] transition';
-    });
-    orbitPhaseSlider.addEventListener('input', () => {
-      autoOrbit = false;
-      autoOrbitBtn.textContent = 'Auto-Orbit: Off';
-      autoOrbitBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAE9E4] text-[#111211] transition';
-      orbitPhase = parseFloat(orbitPhaseSlider.value);
-    });
-    viewToggleBtn.addEventListener('click', () => {
-      isGridView = !isGridView;
-      viewToggleBtn.textContent = isGridView ? 'View: Classic Grid' : 'View: Orbital Spiral';
-      orbitalStage.classList.toggle('hidden', isGridView);
-      igGrid.classList.toggle('hidden', !isGridView);
-    });
-    stageThemeBtn.addEventListener('click', () => {
-      isLightStage = !isLightStage;
-      stageThemeBtn.textContent = isLightStage ? 'Stage: Alabaster' : 'Stage: Charcoal';
-      orbitalStage.classList.toggle('light-stage', isLightStage);
-      centerTitle.classList.toggle('text-white', !isLightStage);
-      centerTitle.classList.toggle('text-[#111211]', isLightStage);
-      centerTitle.classList.toggle('drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]', !isLightStage);
-      centerSub.classList.toggle('text-neutral-300', !isLightStage);
-      centerSub.classList.toggle('text-[#6B6D68]', isLightStage);
-    });
-
-    let lastY = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const dy = window.scrollY - lastY;
-      lastY = window.scrollY;
-      orbitPhase += dy * 0.004;
-    }, { passive: true });
-
-    renderIg();
-    requestAnimationFrame(renderOrbit);
-  </script>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <button type="button" class="icon dismiss" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></svg></button>
+    <div class="details"></div>
+    <div class="turn">
+      <button class="icon prev" aria-label="Previous photograph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="icon next" aria-label="Next photograph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>
